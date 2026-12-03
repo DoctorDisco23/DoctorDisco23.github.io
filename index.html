@@ -4,197 +4,268 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Shubh Garg | EE & AI/ML Undergrad | Wafer CV · Digital Twins · Power Electronics</title>
-    
-    <!-- Open Graph Meta Tags -->
     <meta property="og:title" content="Shubh Garg | EE & AI/ML Undergrad">
     <meta property="og:description" content="Deterministic computer vision for wafer alignment achieving 0.031 pixel mean error. Explainable digital twins for predictive maintenance with R-squared of 0.996. SPWM inverter harmonic analysis and LC filter sizing for GaN power stages.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://doctordisco23.github.io/">
 
     <style>
-        /* --- CSS Reset & Base Variables --- */
+        @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Share+Tech+Mono&display=swap');
+
+        /* --- VARIABLES --- */
         :root {
-            --bg-color: #0d1117;
-            --surface-color: #161b22;
-            --text-color: #c9d1d9;
-            --text-muted: #8b949e;
-            --accent-primary: #00ff9d; /* Terminal Green */
-            --accent-secondary: #ffcc00; /* Amber for Metrics */
-            --border-color: #30363d;
-            --font-mono: 'JetBrains Mono', 'Fira Code', Consolas, 'Courier New', monospace;
+            --bg-color: #0a0a0a;
+            --surface-color: #121212;
+            --text-color: #e0e0e0;
+            --text-muted: #888888;
+            --accent-primary: #00ff9d;
+            --accent-secondary: #ffcc00;
+            --accent-comic: #ff3860;
+            --border-color: #333333;
+            --pixel-font: 'Press Start 2P', cursive;
+            --body-font: 'Share Tech Mono', monospace;
         }
 
         .light-mode {
-            --bg-color: #f6f8fa;
+            --bg-color: #f4f4f4;
             --surface-color: #ffffff;
-            --text-color: #24292f;
-            --text-muted: #57606a;
-            --accent-primary: #008050;
+            --text-color: #1a1a1a;
+            --text-muted: #666666;
+            --accent-primary: #006644;
             --accent-secondary: #b38600;
-            --border-color: #d0d7de;
+            --accent-comic: #cc2244;
+            --border-color: #cccccc;
         }
+
+        /* --- BASE --- */
+        * { box-sizing: border-box; margin: 0; padding: 0; }
 
         body {
             background-color: var(--bg-color);
             color: var(--text-color);
-            font-family: var(--font-mono);
-            line-height: 1.6;
-            margin: 0;
+            font-family: var(--body-font);
+            line-height: 1.7;
             padding: 20px;
             transition: background-color 0.3s, color 0.3s;
+            background-image: radial-gradient(var(--border-color) 1px, transparent 1px);
+            background-size: 24px 24px;
         }
 
-        /* --- Terminal Window Components --- */
+        a { color: var(--accent-primary); text-decoration: none; }
+        a:hover { text-decoration: underline; }
+
+        /* --- PIXEL FONT HEADINGS --- */
+        h1, .issue-header, .tag.featured, .devlog-item .date, .terminal-title, .btn, .tags span {
+            font-family: var(--pixel-font);
+        }
+
+        h1 {
+            color: var(--accent-primary);
+            font-size: 1.6rem;
+            margin: 0 0 12px 0;
+            text-shadow: 2px 2px 0px rgba(0,0,0,0.5);
+            line-height: 1.4;
+        }
+
+        h2.subtitle {
+            font-family: var(--body-font);
+            color: var(--text-muted);
+            font-size: 1.05rem;
+            margin: 0 0 24px 0;
+            font-weight: normal;
+        }
+
+        h3 {
+            font-size: 1.1rem;
+            margin: 0 0 10px 0;
+            color: var(--text-color);
+        }
+
+        /* --- TERMINAL WINDOW --- */
         .terminal-window {
             max-width: 900px;
-            margin: 40px auto;
-            border: 1px solid var(--border-color);
+            margin: 32px auto;
+            border: 3px solid var(--border-color);
             background-color: var(--surface-color);
-            border-radius: 6px;
             overflow: hidden;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+            box-shadow: 6px 6px 0px rgba(0,0,0,0.4);
+            position: relative;
         }
 
         .terminal-header {
-            background-color: rgba(0,0,0,0.2);
-            border-bottom: 1px solid var(--border-color);
-            padding: 8px 16px;
+            background: repeating-linear-gradient(
+                45deg,
+                var(--border-color),
+                var(--border-color) 10px,
+                var(--surface-color) 10px,
+                var(--surface-color) 20px
+            );
+            border-bottom: 3px solid var(--border-color);
+            padding: 10px 16px;
             display: flex;
             justify-content: space-between;
             align-items: center;
         }
 
-        .light-mode .terminal-header {
-            background-color: rgba(0,0,0,0.03);
-        }
-
         .terminal-title {
-            color: var(--text-muted);
-            font-size: 0.85rem;
+            color: var(--accent-primary);
+            font-size: 0.6rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
         }
 
+        .terminal-body { padding: 28px; }
+
+        /* --- THEME TOGGLE --- */
         #theme-toggle {
-            background: transparent;
-            border: 1px solid var(--border-color);
-            color: var(--text-muted);
-            font-family: var(--font-mono);
-            font-size: 0.75rem;
-            padding: 4px 8px;
+            background: var(--surface-color);
+            border: 2px solid var(--accent-comic);
+            color: var(--accent-comic);
+            font-family: var(--pixel-font);
+            font-size: 0.5rem;
+            padding: 6px 10px;
             cursor: pointer;
-            border-radius: 4px;
-            transition: all 0.2s;
+            box-shadow: 2px 2px 0px rgba(0,0,0,0.3);
+            transition: all 0.15s;
         }
         #theme-toggle:hover {
+            transform: translate(-1px, -1px);
+            box-shadow: 3px 3px 0px rgba(0,0,0,0.3);
+        }
+        #theme-toggle:active {
+            transform: translate(1px, 1px);
+            box-shadow: 1px 1px 0px rgba(0,0,0,0.3);
+        }
+
+        /* --- NAV --- */
+        .nav-bar {
+            max-width: 900px;
+            margin: 0 auto 20px auto;
+            border: 3px solid var(--border-color);
+            background: var(--surface-color);
+            box-shadow: 4px 4px 0px rgba(0,0,0,0.4);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 20px;
+        }
+        .nav-bar .nav-title {
+            font-family: var(--pixel-font);
+            font-size: 0.6rem;
             color: var(--accent-primary);
-            border-color: var(--accent-primary);
         }
-
-        .terminal-body {
-            padding: 32px;
+        .nav-bar .nav-links {
+            display: flex;
+            gap: 16px;
         }
-
-        /* --- Typography & Layout --- */
-        h1 {
-            color: var(--accent-primary);
-            font-size: 2.5rem;
-            margin: 0 0 8px 0;
-            font-weight: bold;
-        }
-
-        h2.subtitle {
+        .nav-bar .nav-links a {
+            font-family: var(--pixel-font);
+            font-size: 0.5rem;
             color: var(--text-muted);
-            font-size: 1.1rem;
-            font-weight: normal;
-            margin: 0 0 24px 0;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+        .nav-bar .nav-links a:hover {
+            color: var(--accent-comic);
+            text-decoration: none;
         }
 
+        /* --- HERO --- */
         .value-prop {
-            font-size: 1rem;
-            line-height: 1.7;
-            margin-bottom: 32px;
+            font-size: 0.95rem;
+            line-height: 1.8;
+            margin-bottom: 28px;
             color: var(--text-color);
         }
-
         .highlight {
             color: var(--accent-secondary);
             font-weight: bold;
         }
 
-        .issue-header {
-            color: var(--accent-primary);
-            border-bottom: 1px dashed var(--border-color);
-            padding-bottom: 8px;
-            margin-top: 0;
-            margin-bottom: 24px;
-            font-size: 1.2rem;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-        }
-
-        /* --- Buttons & Links --- */
         .actions {
-            margin-bottom: 16px;
             display: flex;
             flex-wrap: wrap;
-            gap: 16px;
+            gap: 14px;
             align-items: center;
+            margin-bottom: 16px;
         }
 
         .btn {
             display: inline-block;
             background-color: var(--accent-primary);
             color: #000;
-            padding: 10px 20px;
+            padding: 12px 20px;
             text-decoration: none;
-            font-weight: bold;
-            border-radius: 4px;
-            transition: opacity 0.2s;
+            font-size: 0.6rem;
+            border: 2px solid #000;
+            box-shadow: 4px 4px 0px rgba(0,0,0,0.4);
+            transition: all 0.1s;
         }
         .btn:hover {
-            opacity: 0.85;
+            transform: translate(-2px, -2px);
+            box-shadow: 6px 6px 0px rgba(0,0,0,0.4);
+            text-decoration: none;
+        }
+        .btn:active {
+            transform: translate(2px, 2px);
+            box-shadow: 2px 2px 0px rgba(0,0,0,0.4);
         }
 
         .secondary-actions {
             display: flex;
             gap: 16px;
+            flex-wrap: wrap;
         }
-
         .secondary-actions a {
+            font-family: var(--pixel-font);
+            font-size: 0.5rem;
             color: var(--text-muted);
+            border-bottom: 2px dashed var(--text-muted);
+            padding-bottom: 2px;
             text-decoration: none;
-            border-bottom: 1px dashed var(--text-muted);
+            transition: all 0.2s;
         }
         .secondary-actions a:hover {
-            color: var(--accent-primary);
-            border-bottom-color: var(--accent-primary);
+            color: var(--accent-comic);
+            border-bottom-color: var(--accent-comic);
+            text-decoration: none;
         }
 
         .availability {
             font-size: 0.85rem;
             color: var(--text-muted);
-            font-style: italic;
-            border-left: 2px solid var(--accent-primary);
-            padding-left: 12px;
+            border-left: 3px solid var(--accent-comic);
+            padding-left: 14px;
             margin-top: 24px;
             margin-bottom: 0;
         }
 
-        /* --- Projects & Cards --- */
-        .projects-grid {
-            display: flex;
-            flex-direction: column;
-            gap: 24px;
+        /* --- SECTION HEADERS --- */
+        .issue-header {
+            color: var(--accent-comic);
+            border-bottom: 3px double var(--border-color);
+            padding-bottom: 10px;
+            margin: 0 0 24px 0;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
         }
 
+        /* --- PROJECT CARDS --- */
         .project-card {
-            border: 1px solid var(--border-color);
-            border-radius: 4px;
-            padding: 24px;
+            border: 2px solid var(--border-color);
+            padding: 22px;
             background-color: rgba(255,255,255,0.02);
+            margin-bottom: 24px;
+            position: relative;
         }
-
-        .light-mode .project-card {
-            background-color: rgba(0,0,0,0.01);
+        .project-card::before {
+            content: '';
+            position: absolute;
+            top: -2px; left: -2px; right: -2px; bottom: -2px;
+            border: 1px dashed var(--accent-primary);
+            opacity: 0.25;
+            pointer-events: none;
         }
 
         .card-header {
@@ -202,278 +273,272 @@
             align-items: center;
             gap: 12px;
             margin-bottom: 12px;
+            flex-wrap: wrap;
         }
 
         .tag.featured {
             background: var(--accent-secondary);
             color: #000;
-            padding: 2px 6px;
-            font-size: 0.7rem;
-            font-weight: bold;
-            border-radius: 2px;
-        }
-
-        .project-card h3 {
-            margin: 0;
-            font-size: 1.2rem;
-            color: var(--text-color);
+            padding: 4px 8px;
+            font-size: 0.5rem;
+            box-shadow: 2px 2px 0px rgba(0,0,0,0.3);
         }
 
         .desc {
             color: var(--text-muted);
-            margin-bottom: 16px;
-            font-size: 0.95rem;
+            margin-bottom: 14px;
+            font-size: 0.92rem;
         }
 
         .metric {
             color: var(--accent-secondary);
-            background: rgba(255, 204, 0, 0.05);
-            padding: 12px;
-            border-left: 3px solid var(--accent-secondary);
-            margin: 16px 0;
-            font-size: 0.95rem;
-        }
-        
-        .light-mode .metric {
-            background: rgba(179, 134, 0, 0.08);
+            background: rgba(255, 204, 0, 0.08);
+            padding: 12px 14px;
+            border-left: 4px solid var(--accent-secondary);
+            margin: 14px 0;
+            font-size: 0.9rem;
+            font-weight: bold;
         }
 
         .tags {
             display: flex;
             flex-wrap: wrap;
             gap: 8px;
-            margin-bottom: 16px;
+            margin-bottom: 14px;
         }
-
         .tags span {
-            border: 1px solid var(--border-color);
-            padding: 4px 10px;
-            font-size: 0.8rem;
-            border-radius: 20px;
+            border: 2px solid var(--border-color);
+            padding: 6px 10px;
+            font-size: 0.5rem;
             color: var(--text-color);
             cursor: help;
+            box-shadow: 2px 2px 0px rgba(0,0,0,0.2);
+            transition: all 0.2s;
+        }
+        .tags span:hover {
+            border-color: var(--accent-primary);
+            color: var(--accent-primary);
+            transform: translate(-1px, -1px);
+            box-shadow: 3px 3px 0px rgba(0,0,0,0.2);
         }
 
         .project-card .links a {
+            font-family: var(--pixel-font);
+            font-size: 0.5rem;
             color: var(--accent-primary);
-            text-decoration: none;
             margin-right: 16px;
-            font-size: 0.9rem;
+            text-decoration: none;
         }
         .project-card .links a:hover {
+            color: var(--accent-comic);
             text-decoration: underline;
         }
 
-        /* --- Experience --- */
-        .exp-item {
-            margin-bottom: 32px;
-        }
+        /* --- EXPERIENCE --- */
+        .exp-item { margin-bottom: 28px; }
         .exp-header {
             display: flex;
             justify-content: space-between;
+            align-items: center;
             margin-bottom: 12px;
             flex-wrap: wrap;
             gap: 8px;
         }
-        .exp-header h3 {
-            margin: 0;
-        }
+        .exp-header h3 { margin: 0; font-size: 1rem; }
         .exp-date {
+            font-family: var(--pixel-font);
+            font-size: 0.5rem;
             color: var(--text-muted);
-            font-size: 0.9rem;
         }
-
-        ul {
-            margin: 0;
-            padding-left: 20px;
-        }
+        ul { margin: 0; padding-left: 20px; }
         ul li {
             margin-bottom: 8px;
+            font-size: 0.92rem;
             color: var(--text-color);
-            font-size: 0.95rem;
         }
 
-        /* --- Skills --- */
-        .skills-group {
-            margin-bottom: 24px;
-        }
-        .skills-group:last-child {
-            margin-bottom: 0;
-        }
+        /* --- SKILLS --- */
+        .skills-group { margin-bottom: 24px; }
+        .skills-group:last-child { margin-bottom: 0; }
         .skills-group h3 {
-            font-size: 1rem;
+            font-size: 0.9rem;
             color: var(--text-muted);
             margin-bottom: 12px;
             text-transform: uppercase;
             letter-spacing: 0.5px;
+            font-family: var(--body-font);
         }
 
-        /* --- Devlog --- */
+        /* --- DEVLOG --- */
         .devlog-item {
             margin-bottom: 24px;
-            border-left: 2px solid var(--border-color);
-            padding-left: 16px;
+            border: 2px solid var(--border-color);
+            padding: 20px;
+            position: relative;
+            background: var(--surface-color);
         }
-        .devlog-item:last-child {
-            margin-bottom: 0;
+        .devlog-item::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 30px;
+            width: 0; height: 0;
+            border-left: 10px solid transparent;
+            border-right: 10px solid transparent;
+            border-top: 10px solid var(--border-color);
         }
+        .devlog-item:last-child { margin-bottom: 0; }
+        .devlog-item:last-child::after { display: none; }
         .devlog-item .date {
-            font-size: 0.8rem;
-            color: var(--accent-primary);
+            font-size: 0.5rem;
+            color: var(--accent-comic);
             display: block;
-            margin-bottom: 4px;
-            font-weight: bold;
+            margin-bottom: 8px;
         }
-        .devlog-item h3 {
-            margin: 0 0 8px 0;
-            font-size: 1.1rem;
-        }
-        .devlog-item p {
-            margin: 0;
-            color: var(--text-muted);
-            font-size: 0.95rem;
-        }
+        .devlog-item h3 { margin: 0 0 8px 0; font-size: 1rem; font-family: var(--body-font); }
+        .devlog-item p { margin: 0; color: var(--text-muted); font-size: 0.9rem; }
 
-        /* --- Footer --- */
+        /* --- FOOTER --- */
         .contact-prompt {
-            font-size: 1.05rem;
+            font-size: 1rem;
             margin-bottom: 24px;
         }
-
         .copyright {
-            margin-top: 48px;
+            margin-top: 40px;
             text-align: center;
             color: var(--text-muted);
-            font-size: 0.8rem;
-            border-top: 1px solid var(--border-color);
+            font-size: 0.5rem;
+            font-family: var(--pixel-font);
+            border-top: 3px double var(--border-color);
             padding-top: 24px;
         }
 
-        /* --- Responsive --- */
+        /* --- RESPONSIVE --- */
         @media (max-width: 600px) {
             body { padding: 10px; }
-            .terminal-body { padding: 20px; }
-            h1 { font-size: 2rem; }
-            .exp-header { flex-direction: column; gap: 4px; }
-            .actions { flex-direction: column; align-items: flex-start; gap: 12px; }
+            .terminal-body { padding: 18px; }
+            h1 { font-size: 1.2rem; }
+            .issue-header { font-size: 0.7rem; }
+            .btn { padding: 10px 16px; font-size: 0.5rem; }
+            .tags span { font-size: 0.45rem; padding: 4px 8px; }
+            .nav-bar { flex-direction: column; gap: 10px; }
+            .exp-header { flex-direction: column; align-items: flex-start; }
+            .actions { flex-direction: column; align-items: flex-start; }
         }
     </style>
 </head>
-<body class="dark-mode">
+<body>
 
-    <!-- NAVIGATION -->
-    <nav class="terminal-window" style="max-width: 900px; margin: 20px auto;">
-        <div class="terminal-header" style="border-bottom: none; padding: 12px 16px;">
-            <div class="terminal-title" style="font-weight: bold; color: var(--accent-primary);">~ / shubh_garg</div>
-            <div style="display: flex; gap: 16px;">
-                <a href="#projects" style="color: var(--text-color); text-decoration: none;">PROJECTS</a>
-                <a href="#xp" style="color: var(--text-color); text-decoration: none;">XP</a>
-                <a href="#devlog" style="color: var(--text-color); text-decoration: none;">DEVLOG</a>
-            </div>
+    <!-- NAV -->
+    <nav class="nav-bar">
+        <span class="nav-title">~ / shubh_garg</span>
+        <div class="nav-links">
+            <a href="#projects">PROJECTS</a>
+            <a href="#xp">XP</a>
+            <a href="#devlog">DEVLOG</a>
+            <a href="#contact">CONTACT</a>
         </div>
     </nav>
 
-    <!-- HERO SECTION -->
+    <!-- HERO -->
     <header class="terminal-window">
         <div class="terminal-header">
             <span class="terminal-title">~ / main</span>
-            <button id="theme-toggle">☀️ LIGHT</button>
+            <button id="theme-toggle">☀️ DAY</button>
         </div>
         <div class="terminal-body">
             <h1>&gt; Shubh Garg_</h1>
             <h2 class="subtitle">Electrical Engineering & AI/ML Undergraduate at VJTI Mumbai, Class of 2028.</h2>
-            
+
             <p class="value-prop">
-                Deterministic computer vision for wafer alignment achieving <span class="highlight">0.031 pixel mean error</span>. 
-                Explainable digital twins for predictive maintenance with <span class="highlight">R-squared of 0.996</span>. 
+                Deterministic computer vision for wafer alignment achieving <span class="highlight">0.031 pixel mean error</span>.
+                Explainable digital twins for predictive maintenance with <span class="highlight">R-squared of 0.996</span>.
                 SPWM inverter harmonic analysis and LC filter sizing for GaN power stages.
             </p>
-            
+
             <div class="actions">
-                <a href="Shubh_Garg_Resume_2026.pdf" class="btn" download>Download Resume (.pdf)</a>
+                <a href="Shubh_Garg_Resume_2026.pdf" class="btn" target="_blank">DOWNLOAD RESUME</a>
                 <div class="secondary-actions">
-                    <a href="https://github.com/DoctorDisco23" target="_blank">GitHub</a>
-                    <a href="https://www.linkedin.com/in/shubh-garg-85a089318/" target="_blank">LinkedIn</a>
-                    <a href="mailto:gargshubh2373@gmail.com?subject=Summer%202027%20Internship%20Inquiry%20-%20Shubh%20Garg">Email</a>
+                    <a href="https://github.com/DoctorDisco23" target="_blank">GITHUB</a>
+                    <a href="https://www.linkedin.com/in/shubh-garg-85a089318/" target="_blank">LINKEDIN</a>
+                    <a href="mailto:gargshubh2373@gmail.com?subject=Summer%202027%20Internship%20Inquiry%20-%20Shubh%20Garg">EMAIL</a>
                 </div>
             </div>
-            
+
             <p class="availability">Open to Summer 2027 research internships and visiting-student positions in power electronics, autonomous systems, and semiconductor manufacturing.</p>
         </div>
     </header>
 
-    <!-- PROJECTS SECTION -->
+    <!-- PROJECTS -->
     <section id="projects" class="terminal-window">
         <div class="terminal-header">
             <span class="terminal-title">~ / projects</span>
         </div>
         <div class="terminal-body">
             <h2 class="issue-header">ISSUE #02 :: PROJECTS</h2>
-            <div class="projects-grid">
-                
-                <!-- Drift-Sense -->
-                <article class="project-card">
-                    <div class="card-header">
-                        <span class="tag featured">★ FEATURED</span>
-                        <h3>Drift-Sense: Wafer Inspection CV</h3>
-                    </div>
-                    <p class="desc">A deterministic, zero-shot computer-vision engine that re-locates microscopic wafer sites with sub-pixel precision — even inside highly periodic semiconductor layouts where classical template matching fails.</p>
-                    <p class="metric"><strong>0.031 px mean localization error across 40 synthetic test cases with 100% hit rate within 1 px.</strong></p>
-                    <div class="tags">
-                        <span>Python</span>
-                        <span>OpenCV</span>
-                        <span>NumPy</span>
-                        <span>Zero-Shot</span>
-                    </div>
-                    <div class="links">
-                        <a href="https://github.com/DoctorDisco23/drift-sense" target="_blank">[SOURCE CODE]</a>
-                        <a href="https://doctordisco23.github.io/drift-sense/" target="_blank">[LIVE DOCS]</a>
-                    </div>
-                </article>
 
-                <!-- Naval Propulsion PdM -->
-                <article class="project-card">
-                    <div class="card-header">
-                        <h3>Naval Propulsion Predictive Maintenance</h3>
-                    </div>
-                    <p class="desc">A production-grade multimodal pipeline that fuses unstructured technician logs with structured sensor telemetry to predict Remaining Useful Life (RUL) — and explains every single prediction.</p>
-                    <p class="metric"><strong>R² = 0.996 validation accuracy with full SHAP-based fault attribution.</strong></p>
-                    <div class="tags">
-                        <span>Python</span>
-                        <span>Scikit-learn</span>
-                        <span>SHAP-XAI</span>
-                        <span>NLP Fusion</span>
-                    </div>
-                    <div class="links">
-                        <a href="https://github.com/DoctorDisco23/Predictive_Maintenance_Model" target="_blank">[SOURCE CODE]</a>
-                        <a href="https://doctordisco23.github.io/Predictive_Maintenance_Model/" target="_blank">[LIVE DOCS]</a>
-                    </div>
-                </article>
+            <!-- Drift-Sense -->
+            <article class="project-card">
+                <div class="card-header">
+                    <span class="tag featured">★ FEATURED</span>
+                    <h3>Drift-Sense: Wafer Inspection CV</h3>
+                </div>
+                <p class="desc">A deterministic, zero-shot computer-vision engine that re-locates microscopic wafer sites with sub-pixel precision — even inside highly periodic semiconductor layouts where classical template matching fails.</p>
+                <p class="metric"><strong>0.031 px mean localization error across 40 synthetic test cases with 100% hit rate within 1 px.</strong></p>
+                <div class="tags">
+                    <span>Python</span>
+                    <span>OpenCV</span>
+                    <span>NumPy</span>
+                    <span>Zero-Shot</span>
+                </div>
+                <div class="links">
+                    <a href="https://github.com/DoctorDisco23/drift-sense" target="_blank">[SOURCE CODE]</a>
+                    <a href="https://doctordisco23.github.io/drift-sense/" target="_blank">[LIVE DOCS]</a>
+                </div>
+            </article>
 
-                <!-- SPWM Inverter -->
-                <article class="project-card">
-                    <div class="card-header">
-                        <h3>SPWM Inverter Harmonic Analysis</h3>
-                    </div>
-                    <p class="desc">A MATLAB virtual-instrument study characterizing modulation-index-driven total harmonic distortion in SPWM inverters with validated LC filter design for GaN-ready power stages.</p>
-                    <p class="metric"><strong>THD versus modulation-index characterization with LC filter achieving less than 5% THD target across operating range.</strong></p>
-                    <div class="tags">
-                        <span>MATLAB</span>
-                        <span>LTspice</span>
-                        <span>Power Electronics</span>
-                        <span>Signal Processing</span>
-                    </div>
-                    <div class="links">
-                        <a href="Shubh_Garg_SPWM_Harmonic_Analysis.pdf" download>[DOWNLOAD REPORT]</a>
-                        <a href="https://github.com/DoctorDisco23/spwm-harmonic-analysis" target="_blank">[GITHUB REPO]</a>
-                    </div>
-                </article>
+            <!-- PdM -->
+            <article class="project-card">
+                <div class="card-header">
+                    <h3>Naval Propulsion Predictive Maintenance</h3>
+                </div>
+                <p class="desc">A production-grade multimodal pipeline that fuses unstructured technician logs with structured sensor telemetry to predict Remaining Useful Life (RUL) — and explains every single prediction.</p>
+                <p class="metric"><strong>R² = 0.996 validation accuracy with full SHAP-based fault attribution.</strong></p>
+                <div class="tags">
+                    <span>Python</span>
+                    <span>Scikit-learn</span>
+                    <span>SHAP-XAI</span>
+                    <span>NLP Fusion</span>
+                </div>
+                <div class="links">
+                    <a href="https://github.com/DoctorDisco23/Predictive_Maintenance_Model" target="_blank">[SOURCE CODE]</a>
+                    <a href="https://doctordisco23.github.io/Predictive_Maintenance_Model/" target="_blank">[LIVE DOCS]</a>
+                </div>
+            </article>
 
-            </div>
+            <!-- SPWM -->
+            <article class="project-card">
+                <div class="card-header">
+                    <h3>SPWM Inverter Harmonic Analysis</h3>
+                </div>
+                <p class="desc">A MATLAB virtual-instrument study characterizing modulation-index-driven total harmonic distortion in SPWM inverters with validated LC filter design for GaN-ready power stages.</p>
+                <p class="metric"><strong>THD versus modulation-index characterization with LC filter achieving less than 5% THD target across operating range.</strong></p>
+                <div class="tags">
+                    <span>MATLAB</span>
+                    <span>LTspice</span>
+                    <span>Power Electronics</span>
+                    <span>Signal Processing</span>
+                </div>
+                <div class="links">
+                    <a href="Shubh_Garg_SPWM_Harmonic_Analysis.pdf" target="_blank">[VIEW REPORT]</a>
+                    <a href="https://github.com/DoctorDisco23/spwm-harmonic-analysis" target="_blank">[GITHUB REPO]</a>
+                </div>
+            </article>
+
         </div>
     </section>
 
-    <!-- EXPERIENCE SECTION -->
+    <!-- EXPERIENCE -->
     <section id="xp" class="terminal-window">
         <div class="terminal-header">
             <span class="terminal-title">~ / experience</span>
@@ -494,59 +559,59 @@
         </div>
     </section>
 
-    <!-- SKILLS SECTION -->
+    <!-- SKILLS -->
     <section id="skills" class="terminal-window">
         <div class="terminal-header">
             <span class="terminal-title">~ / skills</span>
         </div>
         <div class="terminal-body">
             <h2 class="issue-header">ISSUE #04 :: SKILL TREE</h2>
-            
+
             <div class="skills-group">
                 <h3>Power Electronics & Hardware</h3>
                 <div class="tags">
                     <span title="SPWM THD study and LC filter sizing">MATLAB</span>
-                    <span title="inverter circuit simulation">LTspice</span>
+                    <span title="Inverter circuit simulation">LTspice</span>
                     <span title="PCB design for sensor and embedded systems">KiCad</span>
-                    <span title="thermal and electromagnetic FEM for BMS and converters">COMSOL</span>
-                    <span title="magnetostatic analysis for motor and drive design">FEMM</span>
+                    <span title="Thermal and electromagnetic FEM for BMS and converters">COMSOL</span>
+                    <span title="Magnetostatic analysis for motor and drive design">FEMM</span>
                 </div>
             </div>
-            
+
             <div class="skills-group">
                 <h3>Computer Vision & ML</h3>
                 <div class="tags">
                     <span title="Drift-Sense NCC ORB RANSAC and sub-pixel refinement">Python & OpenCV</span>
                     <span title="PdM RF regression and SHAP explainability">Scikit-learn & SHAP</span>
-                    <span title="data processing for sensor telemetry and logs">NumPy & Pandas</span>
+                    <span title="Data processing for sensor telemetry and logs">NumPy & Pandas</span>
                 </div>
             </div>
-            
+
             <div class="skills-group">
                 <h3>Systems & Web</h3>
                 <div class="tags">
-                    <span title="embedded firmware and performance-critical CV">C++</span>
+                    <span title="Embedded firmware and performance-critical CV">C++</span>
                     <span title="PdM dashboard and TorqueTrader frontend">React.js</span>
-                    <span title="version control for reproducible research">Git/GitHub</span>
+                    <span title="Version control for reproducible research">Git/GitHub</span>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- DEVLOG SECTION -->
+    <!-- DEVLOG -->
     <section id="devlog" class="terminal-window">
         <div class="terminal-header">
             <span class="terminal-title">~ / devlog</span>
         </div>
         <div class="terminal-body">
             <h2 class="issue-header">ISSUE #05 :: DEVLOG</h2>
-            
+
             <div class="devlog-item">
                 <span class="date">AUG 17, 2026</span>
                 <h3>Why I Built Drift-Sense Without Deep Learning</h3>
                 <p>Everyone reaches for PyTorch these days, but in semiconductor manufacturing, deterministic latency matters more than a 0.1% accuracy bump. Here's why classical CV (NCC + RANSAC) still rules the wafer fab...</p>
             </div>
-            
+
             <div class="devlog-item">
                 <span class="date">JUL 28, 2026</span>
                 <h3>Black-Box Models Don't Survive Safety-Critical Reviews</h3>
@@ -561,7 +626,7 @@
         </div>
     </section>
 
-    <!-- FOOTER / CONTACT SECTION -->
+    <!-- CONTACT / FOOTER -->
     <footer id="contact" class="terminal-window">
         <div class="terminal-header">
             <span class="terminal-title">~ / contact</span>
@@ -569,31 +634,27 @@
         <div class="terminal-body">
             <h2 class="issue-header">FINAL ISSUE :: SEEKING SUMMER 2027 INTERNSHIPS</h2>
             <p class="contact-prompt">Open to Summer 2027 internships in power electronics, robotics, and semiconductor manufacturing. Get in touch to discuss research, collabs, or technical engineering.</p>
-            
+
             <div class="actions">
-                <a href="mailto:gargshubh2373@gmail.com?subject=Summer%202027%20Internship%20Inquiry%20-%20Shubh%20Garg" class="btn">Get in Touch</a>
+                <a href="mailto:gargshubh2373@gmail.com?subject=Summer%202027%20Internship%20Inquiry%20-%20Shubh%20Garg" class="btn">GET IN TOUCH</a>
                 <div class="secondary-actions">
-                    <a href="https://github.com/DoctorDisco23" target="_blank">GitHub</a>
-                    <a href="https://www.linkedin.com/in/shubh-garg-85a089318/" target="_blank">LinkedIn</a>
+                    <a href="https://github.com/DoctorDisco23" target="_blank">GITHUB</a>
+                    <a href="https://www.linkedin.com/in/shubh-garg-85a089318/" target="_blank">LINKEDIN</a>
                 </div>
             </div>
-            
+
             <div class="copyright">
-                <p>&copy; 2026 SHUBH GARG &middot; Hand-built with pure HTML/CSS &middot; No frameworks were harmed</p>
+                <p>&copy; 2026 SHUBH GARG · Hand-built with pure HTML/CSS · No frameworks were harmed</p>
             </div>
         </div>
     </footer>
 
-    <!-- Minimal Vanilla JS for Theme Toggle -->
+    <!-- THEME TOGGLE SCRIPT -->
     <script>
         const toggleBtn = document.getElementById('theme-toggle');
         toggleBtn.addEventListener('click', function() {
             document.body.classList.toggle('light-mode');
-            if(document.body.classList.contains('light-mode')) {
-                toggleBtn.textContent = '🌙 DARK';
-            } else {
-                toggleBtn.textContent = '☀️ LIGHT';
-            }
+            toggleBtn.textContent = document.body.classList.contains('light-mode') ? '🌙 NIGHT' : '☀️ DAY';
         });
     </script>
 </body>
