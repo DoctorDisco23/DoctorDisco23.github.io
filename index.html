@@ -94,7 +94,7 @@
   .nav-links a:hover, .theme-toggle:hover { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--ink-dark); background: var(--mustard); color: var(--ink-dark); }
   .theme-toggle { display: flex; align-items: center; gap: 6px; }
 
-  .hero { display: grid; grid-template-columns: minmax(240px, 340px) 1fr; gap: 48px; align-items: center; padding: 72px 0 56px; }
+  .hero { display: grid; grid-template-columns: minmax(240px, 340px) 1fr; gap: 48px; align-items: start; padding: 72px 0 56px; }
   .avatar-box { position: relative; cursor: pointer; user-select: none; }
   .frame { background: var(--ink-dark); padding: 8px; }
   .frame img { display: block; width: 100%; }
@@ -379,7 +379,7 @@
       </ul>
       <div class="tags"><span class="tag t4">MATLAB</span><span class="tag t2">LTSPICE</span><span class="tag">POWER ELECTRONICS</span><span class="tag t3">SIGNAL PROCESSING</span></div>
       <div class="btn-row">
-        <a class="btn btn-mustard" href="Shubh_Garg_SPWM_Harmonic_Analysis.pdf" target="_blank" rel="noopener noreferrer">VIEW REPORT</a>
+        <a class="btn btn-mustard" href="Shubh_Garg_SPWM_Harmonic_Analysis.pdf" download>DOWNLOAD REPORT</a>
         <a class="btn btn-paper" href="https://github.com/DoctorDisco23/spwm-harmonic-analysis" target="_blank" rel="noopener noreferrer">GITHUB REPO</a>
       </div>
     </div>
@@ -415,6 +415,7 @@
         <span class="tag t2" title="Drift-Sense NCC + ORB/RANSAC and sub-pixel refinement">PYTHON &amp; OPENCV</span>
         <span class="tag t2" title="PdM Random Forest regression and SHAP explainability">SCIKIT-LEARN &amp; SHAP</span>
         <span class="tag t2" title="Data processing for sensor telemetry and logs">NUMPY &amp; PANDAS</span>
+        <span class="tag t2" title="Data visualization and plotting">MATPLOTLIB</span>
       </div>
     </div>
     <div class="skill-box sb-mus"><h3>SYSTEMS &amp; WEB</h3>
@@ -429,8 +430,6 @@
   <!-- ============ DEVLOG ============ -->
   <header class="issue" id="devlog"><span class="issue-tag">ISSUE #05</span><h2>DEVLOG</h2></header>
   <div class="drop reveal"><div class="panel pixel blog"><div class="panel-in">
-    <p style="font-family:'Press Start 2P'; font-size:9px; color:var(--teal); margin-bottom:24px;">▸ CLICK ANY PANEL TO OPEN THE FULL LOG</p>
-
     <article class="blog-post" data-log="log-cv" tabindex="0" role="button" aria-label="Read full log: Why I Built Drift-Sense Without Deep Learning">
       <span class="blog-date">AUG 17, 2026</span>
       <h3 class="blog-title">Why I Built Drift-Sense Without Deep Learning</h3>
@@ -473,12 +472,11 @@
         <div class="fact"><b>ENVELOPE</b>₹26.0 Cr indicative</div>
         <div class="fact"><b>FIRST GATE</b>₹35 L · 90 days</div>
         <div class="fact"><b>BREAK-EVEN</b>~667 t/yr (cash)</div>
-        <div class="fact"><b>COURSE</b>Industrial Mgmt · VJTI</div>
       </div>
       <div class="tags"><span class="tag t3">TECHNO-ECONOMIC ANALYSIS</span><span class="tag">MANUFACTURING STRATEGY</span><span class="tag t2">SOLAR PV</span><span class="tag t4">RISK GATING</span></div>
       <div class="btn-row">
         <button class="btn btn-teal" data-log="log-solar">READ SUMMARY</button>
-        <a class="btn btn-mustard" href="Shubh_Garg_Solar_PV_Feasibility_2026.pdf" target="_blank" rel="noopener noreferrer">VIEW FULL REPORT</a>
+        <a class="btn btn-mustard" href="Shubh_Garg_Solar_PV_Feasibility_2026.pdf" download>DOWNLOAD REPORT</a>
       </div>
     </div>
   </div></div>
@@ -725,10 +723,6 @@
   quotes — and only then release the larger envelope.</p>
 
   <blockquote>The most useful thing a feasibility report can do is cap the downside of being wrong.</blockquote>
-
-  <p>I also refused to publish an IRR or NPV. Without monthly unlevered cash flows, a real debt schedule,
-  maintenance capex and an agreed discount rate, those numbers would be false precision. Same instinct as
-  refusing to quote a THD figure I haven't swept: <b>don't report a number you can't defend.</b></p>
 
   <p class="log-foot">Full report available as a PDF — includes segment screening, phased timeline with
   go/no-go gates, quality management plan and indicative five-year operating projection.</p>
