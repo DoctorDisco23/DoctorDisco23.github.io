@@ -126,14 +126,15 @@
   .hero p.bio { margin: 14px 0 26px; max-width: 58ch; font-size: 17px; }
   .hero h2.subtitle { font-family: 'Press Start 2P'; font-size: clamp(9px, 1.3vw, 11px); color: var(--mustard); margin: 14px 0 18px; line-height: 1.8; text-shadow: 2px 2px 0 var(--ink-dark); }
   .value-prop { font-size: 16px; line-height: 1.8; margin: 18px 0 24px; max-width: 62ch; color: var(--ink); }
-  .value-prop .highlight { color: var(--mustard); font-weight: 700; background: rgba(255, 178, 36, 0.1); padding: 2px 6px; border-radius: 2px; }
-  .availability { font-size: 13px; color: var(--teal); border-left: 3px solid var(--teal); padding-left: 14px; margin-top: 20px; margin-bottom: 0; font-family: 'Press Start 2P'; font-size: 9px; line-height: 1.8; }
+  .value-prop .highlight { color: var(--mustard); font-weight: 700; background: rgba(255, 178, 36, 0.1); padding: 2px 6px; }
+  .availability { color: var(--teal); border-left: 3px solid var(--teal); padding-left: 14px; margin-top: 20px; margin-bottom: 0; font-family: 'Press Start 2P'; font-size: 9px; line-height: 1.8; }
   .btn-row { display: flex; gap: 14px; flex-wrap: wrap; }
   .btn { font-family: 'Press Start 2P'; font-size: 10px; padding: 14px 18px; border: 3px solid var(--ink-dark); box-shadow: 5px 5px 0 var(--ink-dark); transition: transform .08s, box-shadow .08s; display: inline-block; cursor: pointer; color: var(--ink-dark); }
   .btn:hover { transform: translate(2px, 2px); box-shadow: 3px 3px 0 var(--ink-dark); }
   .btn:active { transform: translate(5px, 5px); box-shadow: 0 0 0 var(--ink-dark); }
   .btn-mustard { background: var(--mustard); } .btn-teal { background: var(--teal); color: #fff; }
   .btn-red { background: var(--poppy); color: #fff; } .btn-paper { background: var(--paper); color: var(--ink); }
+  .btn-sm { font-size: 8px; padding: 10px 14px; box-shadow: 4px 4px 0 var(--ink-dark); }
 
   .issue { display: flex; align-items: center; gap: 16px; margin: 72px 0 32px; }
   .issue-tag { font-family: 'Bangers'; font-size: 20px; letter-spacing: 2px; background: var(--ink-dark); color: var(--mustard); padding: 6px 14px; transform: rotate(-2deg); box-shadow: 4px 4px 0 var(--poppy); }
@@ -149,19 +150,27 @@
   .fact { border: 3px solid var(--ink-dark); background: var(--bg-base); padding: 16px; box-shadow: 5px 5px 0 var(--ink-dark); }
   .fact b { font-family: 'Press Start 2P'; font-size: 9px; display: block; margin-bottom: 8px; color: var(--poppy); }
 
-  .proj ul, .blog ul { margin: 14px 0 0 20px; } .proj li, .blog li { margin-bottom: 8px; }
+  .proj ul, .blog ul, .xp ul { margin: 14px 0 0 20px; } .proj li, .blog li, .xp li { margin-bottom: 8px; }
   .tags { display: flex; gap: 10px; flex-wrap: wrap; margin: 20px 0; }
   .tag { font-family: 'Press Start 2P'; font-size: 8px; padding: 7px 10px; border: 3px solid var(--ink-dark); background: var(--mustard); color: var(--ink-dark); cursor: help; }
   .tag.t2 { background: var(--teal); color: #fff; } .tag.t3 { background: var(--paper); color: var(--ink); } .tag.t4 { background: var(--poppy); color: #fff; }
 
-  .blog-post { border-bottom: 2px dashed var(--ink-dark); padding-bottom: 20px; margin-bottom: 20px; }
-  .blog-post:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+  .metric-box { margin: 16px 0; padding: 12px 14px; font-weight: 700; border-left: 4px solid var(--mustard); background: rgba(255,178,36,.12); }
+  .metric-box.m-red { border-left-color: var(--poppy); background: rgba(255,94,58,.12); }
+  .metric-box.m-cyan { border-left-color: var(--teal); background: rgba(76,201,240,.12); }
+
+  .blog-post { border-bottom: 2px dashed var(--ink-dark); padding-bottom: 20px; margin-bottom: 20px; cursor: pointer; transition: transform .12s ease; }
+  .blog-post:hover { transform: translateX(4px); }
+  .blog-post:hover .blog-title { color: var(--mustard); }
+  .blog-post:focus-visible { outline: 3px dashed var(--teal); outline-offset: 6px; }
+  .blog-post:last-of-type { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
   .blog-date { font-family: 'Press Start 2P'; font-size: 8px; color: var(--teal); margin-bottom: 8px; display: block; }
   .blog-title { font-family: 'Bangers'; font-size: 24px; letter-spacing: 1px; margin-bottom: 10px; color: var(--poppy); }
+  .read-hint { font-family: 'Press Start 2P'; font-size: 8px; color: var(--mustard); margin-top: 12px; display: inline-block; border-bottom: 2px dashed var(--mustard); padding-bottom: 3px; }
 
   .skill-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 20px; }
   .skill-box { border: 4px solid var(--ink-dark); background: var(--bg-base); box-shadow: 6px 6px 0 var(--ink-dark); }
-  .skill-box h3 { font-family: 'Press Start 2P'; font-size: 10px; padding: 12px 14px; border-bottom: 4px solid var(--ink-dark); color: #fff; }
+  .skill-box h3 { font-family: 'Press Start 2P'; font-size: 10px; padding: 12px 14px; border-bottom: 4px solid var(--ink-dark); color: #fff; line-height: 1.6; }
   .sb-red h3 { background: var(--poppy); } .sb-teal h3 { background: var(--teal); }
   .sb-mus h3 { background: var(--mustard); color: var(--ink-dark); } .sb-blu h3 { background: var(--blue); }
   .skill-box .tags { margin: 16px 14px; }
@@ -177,10 +186,62 @@
   .reveal { opacity: 0; transform: translateY(22px); }
   .reveal.in { opacity: 1; transform: none; transition: opacity .6s ease, transform .6s ease; }
 
+  /* ===== MODAL / DEVLOG READER ===== */
+  .modal-overlay {
+    position: fixed; inset: 0; z-index: 1000; display: flex; align-items: center; justify-content: center;
+    padding: 24px; background: rgba(5,8,20,.82); backdrop-filter: blur(3px);
+    opacity: 0; visibility: hidden; transition: opacity .28s ease, visibility .28s ease;
+  }
+  .modal-overlay.open { opacity: 1; visibility: visible; }
+  .modal-panel {
+    position: relative; width: min(760px, 100%); max-height: 86vh; display: flex; flex-direction: column;
+    background: var(--paper); border: 4px solid var(--ink-dark);
+    box-shadow: 10px 10px 0 var(--ink-dark), 0 0 24px rgba(76,201,240,.25);
+    transform: translateY(28px) scale(.94) rotate(-.6deg); opacity: 0;
+    transition: transform .34s cubic-bezier(.2,.9,.3,1.2), opacity .26s ease;
+  }
+  .modal-overlay.open .modal-panel { transform: translateY(0) scale(1) rotate(0deg); opacity: 1; }
+  .modal-bar {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    background: var(--poppy); color: #fff; border-bottom: 4px solid var(--ink-dark);
+    padding: 10px 12px 10px 16px; font-family: 'Press Start 2P'; font-size: 9px;
+  }
+  .modal-bar.cyan { background: var(--teal); } .modal-bar.mus { background: var(--mustard); color: var(--ink-dark); }
+  .modal-close {
+    font-family: 'Press Start 2P'; font-size: 10px; padding: 7px 11px; cursor: pointer;
+    background: var(--paper); color: var(--ink); border: 3px solid var(--ink-dark); box-shadow: 3px 3px 0 var(--ink-dark);
+    transition: transform .08s, box-shadow .08s;
+  }
+  .modal-close:hover { transform: translate(2px,2px); box-shadow: 1px 1px 0 var(--ink-dark); background: var(--mustard); color: var(--ink-dark); }
+  .modal-body { padding: 28px 30px 34px; overflow-y: auto; scrollbar-width: thin; }
+  .modal-body::-webkit-scrollbar { width: 10px; }
+  .modal-body::-webkit-scrollbar-track { background: var(--paper-dark); }
+  .modal-body::-webkit-scrollbar-thumb { background: var(--teal); border: 2px solid var(--ink-dark); }
+  .modal-body .log-date { font-family: 'Press Start 2P'; font-size: 8px; color: var(--teal); display: block; margin-bottom: 12px; }
+  .modal-body h3.log-h { font-family: 'Bangers'; font-size: clamp(26px, 4vw, 38px); letter-spacing: 1.5px; color: var(--poppy); line-height: 1.15; margin-bottom: 18px; }
+  .modal-body h4 { font-family: 'Press Start 2P'; font-size: 10px; color: var(--mustard); margin: 26px 0 12px; line-height: 1.7; }
+  .modal-body p { margin-bottom: 14px; font-size: 16px; }
+  .modal-body ul, .modal-body ol { margin: 0 0 16px 22px; }
+  .modal-body li { margin-bottom: 8px; font-size: 15.5px; }
+  .modal-body code { font-family: 'Press Start 2P'; font-size: 10px; background: var(--paper-dark); border: 2px solid var(--ink-dark); padding: 2px 6px; color: var(--teal); }
+  .modal-body blockquote {
+    border-left: 4px solid var(--mustard); background: rgba(255,178,36,.1);
+    padding: 14px 16px; margin: 18px 0; font-family: 'Bangers'; font-size: 21px; letter-spacing: 1px; line-height: 1.4;
+  }
+  .modal-body .log-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px,1fr)); gap: 12px; margin: 20px 0 24px; }
+  .modal-body .log-stat { border: 3px solid var(--ink-dark); background: var(--bg-base); padding: 12px; box-shadow: 4px 4px 0 var(--ink-dark); }
+  .modal-body .log-stat b { font-family: 'Press Start 2P'; font-size: 8px; color: var(--poppy); display: block; margin-bottom: 6px; }
+  .modal-body .log-stat span { font-family: 'Press Start 2P'; font-size: 11px; color: var(--ink); }
+  .modal-body .log-foot { margin-top: 28px; padding-top: 18px; border-top: 2px dashed var(--ink-dark); font-size: 14px; opacity: .8; }
+  body.modal-lock { overflow: hidden; }
+
   @media (max-width: 820px) {
     .hero { grid-template-columns: 1fr; gap: 40px; padding-top: 56px; }
     .avatar-box { max-width: 300px; margin: 0 auto; }
     .nav-controls { width: 100%; justify-content: space-between; }
+    .modal-overlay { padding: 12px; }
+    .modal-panel { max-height: 90vh; }
+    .modal-body { padding: 22px 18px 28px; }
   }
   @media (prefers-reduced-motion: reduce) {
     * { animation: none !important; transition: none !important; }
@@ -200,7 +261,7 @@
   <div class="nav-controls">
     <div class="nav-links">
       <a href="#about">ABOUT</a><a href="#projects">PROJECTS</a>
-      <a href="#xp">XP</a><a href="#devlog">DEVLOG</a><a href="#contact">CONTACT</a>
+      <a href="#xp">XP</a><a href="#devlog">DEVLOG</a><a href="#quests">QUESTS</a><a href="#contact">CONTACT</a>
     </div>
     <button class="theme-toggle" id="theme-btn" aria-label="Toggle Day/Night Mode">
       <span id="theme-icon">☀️</span> <span id="theme-text">DAY</span>
@@ -220,11 +281,11 @@
       <div class="bubble">HI, I'M SHUBH — WELCOME TO MY PANEL!</div>
       <h1>SHUBH <span class="red">GARG</span><br><span class="teal">BUILDS<span class="ast">*</span></span> COOL THINGS</h1>
       <div class="fnote">*tries to.</div>
-      <h2 class="subtitle">ELECTRICAL ENGINEERING & AI/ML UNDERGRADUATE AT VJTI MUMBAI, CLASS OF 2028.</h2>
+      <h2 class="subtitle">ELECTRICAL ENGINEERING &amp; AI/ML UNDERGRADUATE AT VJTI MUMBAI, CLASS OF 2028.</h2>
       <div class="type-line">&gt; <span id="typed"></span><span class="cursor"></span></div>
       <p class="value-prop">
-        Deterministic computer vision for wafer alignment achieving <span class="highlight">0.031 pixel mean error</span>. 
-        Explainable digital twins for predictive maintenance with <span class="highlight">R-squared of 0.996</span>. 
+        Deterministic computer vision for wafer alignment achieving <span class="highlight">0.031 pixel mean error</span>.
+        Explainable digital twins for predictive maintenance with <span class="highlight">R-squared of 0.996</span>.
         SPWM inverter harmonic analysis and LC filter sizing for GaN power stages.
       </p>
       <p class="bio">Electrical Engineering undergrad at <b>VJTI, Mumbai</b>, working the gap between physical
@@ -232,9 +293,9 @@
       tools, and fusing hand-written maintenance logs with sensor telemetry so machines don't fail quietly.
       I care about deterministic code, explainable models, and interfaces engineers can actually trust.</p>
       <div class="btn-row">
-        <a class="btn btn-red glow-fire" href="Shubh_Garg_Resume_2026.pdf" target="_blank" rel="noopener noreferrer">DOWNLOAD RESUME</a>
-        <a class="btn btn-mustard" href="https://github.com/DoctorDisco23" target="_blank">GITHUB</a>
-        <a class="btn btn-teal glow-cyan" href="https://www.linkedin.com/in/shubh-garg-85a089318/" target="_blank">LINKEDIN</a>
+        <a class="btn btn-red glow-fire" href="Shubh_Garg_Resume_2026.pdf" target="_blank" rel="noopener noreferrer">RESUME</a>
+        <a class="btn btn-mustard" href="https://github.com/DoctorDisco23" target="_blank" rel="noopener noreferrer">GITHUB</a>
+        <a class="btn btn-teal glow-cyan" href="https://www.linkedin.com/in/shubh-garg-85a089318/" target="_blank" rel="noopener noreferrer">LINKEDIN</a>
         <a class="btn btn-paper" href="mailto:gargshubh2373@gmail.com?subject=Summer%202027%20Internship%20Inquiry%20-%20Shubh%20Garg">EMAIL</a>
       </div>
       <p class="availability">Open to Summer 2027 research internships and visiting-student positions in power electronics, autonomous systems, and semiconductor manufacturing.</p>
@@ -246,12 +307,13 @@
   <div class="drop reveal"><div class="panel pixel"><div class="panel-in">
     <p>I'm a third-year B.Tech Electrical Engineering student who got a little too curious about what happens
     when electrons meet algorithms. My happy place is taking messy, physical-world problems — drifting wafer
-    stages, degrading ship engines — and turning them into clean, deterministic software. Off the clock: quiet
-    chess games and pickup basketball — strictly background characters in this story.</p>
+    stages, degrading ship engines, inverters that lie about their efficiency — and turning them into clean,
+    deterministic software. Off the clock: quiet chess games and pickup basketball — strictly background
+    characters in this story.</p>
     <div class="facts">
       <div class="fact"><b>BASE</b>Mumbai, India 🇮🇳</div>
-      <div class="fact"><b>GUILD</b>VJTI · EE '28</div>
-      <div class="fact"><b>CLASS</b>Computer Vision + Signal Processing</div>
+      <div class="fact"><b>GUILD</b>VJTI · EE '28 · AI/ML Minor</div>
+      <div class="fact"><b>CLASS</b>CV + Signal Processing + Power Electronics</div>
       <div class="fact"><b>EMAIL</b>gargshubh2373@gmail.com</div>
     </div>
   </div></div></div>
@@ -265,7 +327,7 @@
     <div class="panel-in">
       <p>A deterministic, <b>zero-shot computer-vision engine</b> that re-locates microscopic wafer sites with
       <b>sub-pixel precision</b> — even inside highly periodic semiconductor layouts where classical template matching fails.</p>
-      <p style="margin: 16px 0; padding: 12px; background: rgba(255, 94, 58, 0.1); border-left: 4px solid var(--poppy); font-weight: bold;"><strong>0.031 px mean localization error across 40 synthetic test cases with 100% hit rate within 1 px.</strong></p>
+      <p class="metric-box m-red"><strong>0.031 px mean localization error across 40 synthetic test cases with 100% hit rate within 1 px.</strong></p>
       <ul>
         <li>Multi-scale <b>Normalized Cross-Correlation</b> + periodicity-aware re-verification for DRAM/FinFET grids.</li>
         <li><b>ORB + RANSAC</b> geometric fallback and 2D quadratic-surface sub-pixel refinement.</li>
@@ -273,8 +335,8 @@
       </ul>
       <div class="tags"><span class="tag">PYTHON</span><span class="tag t2">OPENCV</span><span class="tag t3">NUMPY</span><span class="tag t4">ZERO-SHOT</span></div>
       <div class="btn-row">
-        <a class="btn btn-mustard" href="https://github.com/DoctorDisco23/drift-sense" target="_blank">SOURCE CODE</a>
-        <a class="btn btn-paper" href="https://doctordisco23.github.io/drift-sense/" target="_blank">LIVE DOCS</a>
+        <a class="btn btn-mustard" href="https://github.com/DoctorDisco23/drift-sense" target="_blank" rel="noopener noreferrer">SOURCE CODE</a>
+        <a class="btn btn-paper" href="https://doctordisco23.github.io/drift-sense/" target="_blank" rel="noopener noreferrer">LIVE DOCS</a>
       </div>
     </div>
   </div></div>
@@ -287,7 +349,7 @@
     <div class="panel-in">
       <p>A production-grade <b>multimodal pipeline</b> that fuses unstructured technician logs with structured
       sensor telemetry to predict <b>Remaining Useful Life (RUL)</b> — and explains every single prediction.</p>
-      <p style="margin: 16px 0; padding: 12px; background: rgba(76, 201, 240, 0.1); border-left: 4px solid var(--teal); font-weight: bold;"><strong>R² = 0.996 validation accuracy with full SHAP-based fault attribution.</strong></p>
+      <p class="metric-box m-cyan"><strong>R² = 0.996 validation accuracy with full SHAP-based fault attribution.</strong></p>
       <ul>
         <li>NLP semantic enricher with <b>spatial context awareness</b> ("port" vs "starboard") that maps log symptoms to the correct physical sensors.</li>
         <li>Random Forest regressor for RUL — <b>R² = 0.996</b> on validation, beating naive linear heuristics.</li>
@@ -295,29 +357,30 @@
       </ul>
       <div class="tags"><span class="tag">PYTHON</span><span class="tag t2">SCIKIT-LEARN</span><span class="tag t4">SHAP-XAI</span><span class="tag t3">NLP FUSION</span></div>
       <div class="btn-row">
-        <a class="btn btn-mustard" href="https://github.com/DoctorDisco23/Predictive_Maintenance_Model" target="_blank">SOURCE CODE</a>
-        <a class="btn btn-paper" href="https://doctordisco23.github.io/Predictive_Maintenance_Model/" target="_blank">LIVE DOCS</a>
+        <a class="btn btn-mustard" href="https://github.com/DoctorDisco23/Predictive_Maintenance_Model" target="_blank" rel="noopener noreferrer">SOURCE CODE</a>
+        <a class="btn btn-paper" href="https://doctordisco23.github.io/Predictive_Maintenance_Model/" target="_blank" rel="noopener noreferrer">LIVE DOCS</a>
       </div>
     </div>
   </div></div>
 
   <div style="height:32px"></div>
 
-  <!-- SPWM Inverter -->
+  <!-- SPWM -->
   <div class="drop reveal"><div class="panel pixel proj glow-fire">
     <div class="strip strip-mustard"><span>SPWM INVERTER</span><span>HARMONIC ANALYSIS</span></div>
     <div class="panel-in">
-      <p>A MATLAB virtual-instrument study characterizing modulation-index-driven total harmonic distortion in SPWM inverters with validated LC filter design for GaN-ready power stages.</p>
-      <p style="margin: 16px 0; padding: 12px; background: rgba(255, 178, 36, 0.15); border-left: 4px solid var(--mustard); font-weight: bold; color: var(--ink-dark);"><strong>THD versus modulation-index characterization with LC filter achieving less than 5% THD target across operating range.</strong></p>
+      <p>A MATLAB virtual-instrument study characterizing modulation-index-driven total harmonic distortion in
+      SPWM inverters with validated LC filter design for GaN-ready power stages.</p>
+      <p class="metric-box"><strong>THD versus modulation-index characterization with LC filter achieving less than 5% THD target across operating range.</strong></p>
       <ul>
-        <li>Characterized <b>Total Harmonic Distortion</b> across modulation indices for single-phase SPWM inverters.</li>
-        <li>Validated <b>LC filter sizing</b> for GaN power stages using LTspice circuit simulation.</li>
-        <li>Signal processing pipeline for harmonic extraction and frequency-domain analysis.</li>
+        <li>Swept <b>modulation index</b> across the linear and over-modulation regions and extracted harmonic spectra via FFT.</li>
+        <li>Sized an <b>LC output filter</b> against cutoff, resonance and load-step constraints, then cross-checked in LTspice.</li>
+        <li>Built as a virtual instrument so the whole sweep is reproducible before any hardware switching losses are paid for.</li>
       </ul>
       <div class="tags"><span class="tag t4">MATLAB</span><span class="tag t2">LTSPICE</span><span class="tag">POWER ELECTRONICS</span><span class="tag t3">SIGNAL PROCESSING</span></div>
       <div class="btn-row">
         <a class="btn btn-mustard" href="Shubh_Garg_SPWM_Harmonic_Analysis.pdf" target="_blank" rel="noopener noreferrer">VIEW REPORT</a>
-        <a class="btn btn-paper" href="https://github.com/DoctorDisco23/spwm-harmonic-analysis" target="_blank">GITHUB REPO</a>
+        <a class="btn btn-paper" href="https://github.com/DoctorDisco23/spwm-harmonic-analysis" target="_blank" rel="noopener noreferrer">GITHUB REPO</a>
       </div>
     </div>
   </div></div>
@@ -325,7 +388,7 @@
   <!-- ============ EXPERIENCE ============ -->
   <header class="issue" id="xp"><span class="issue-tag">ISSUE #03</span><h2>EXPERIENCE</h2></header>
   <div class="drop reveal"><div class="panel pixel xp">
-    <div class="strip strip-mustard"><span>FACEIFY LABS — SWE & PRODUCT INTERN</span><span>FEB–JUN 2026</span></div>
+    <div class="strip strip-mustard"><span>FACEIFY LABS — SWE &amp; PRODUCT INTERN</span><span>FEB–JUN 2026</span></div>
     <div class="panel-in">
       <ul>
         <li>Validated ML inference pipelines for AI simulator modules against ground-truth benchmarks, documenting failure modes and coordinating fixes with the core ML team.</li>
@@ -338,7 +401,7 @@
   <!-- ============ SKILLS ============ -->
   <header class="issue" id="skills"><span class="issue-tag">ISSUE #04</span><h2>SKILL TREE</h2></header>
   <div class="skill-grid reveal">
-    <div class="skill-box sb-red"><h3>POWER ELECTRONICS & HARDWARE</h3>
+    <div class="skill-box sb-red"><h3>POWER ELECTRONICS &amp; HARDWARE</h3>
       <div class="tags">
         <span class="tag t4" title="SPWM THD study and LC filter sizing">MATLAB</span>
         <span class="tag t4" title="Inverter circuit simulation">LTSPICE</span>
@@ -347,14 +410,14 @@
         <span class="tag t4" title="Magnetostatic analysis for motor and drive design">FEMM</span>
       </div>
     </div>
-    <div class="skill-box sb-teal"><h3>COMPUTER VISION & ML</h3>
+    <div class="skill-box sb-teal"><h3>COMPUTER VISION &amp; ML</h3>
       <div class="tags">
-        <span class="tag t2" title="Drift-Sense NCC ORB RANSAC and sub-pixel refinement">PYTHON & OPENCV</span>
-        <span class="tag t2" title="PdM RF regression and SHAP explainability">SCIKIT-LEARN & SHAP</span>
-        <span class="tag t2" title="Data processing for sensor telemetry and logs">NUMPY & PANDAS</span>
+        <span class="tag t2" title="Drift-Sense NCC + ORB/RANSAC and sub-pixel refinement">PYTHON &amp; OPENCV</span>
+        <span class="tag t2" title="PdM Random Forest regression and SHAP explainability">SCIKIT-LEARN &amp; SHAP</span>
+        <span class="tag t2" title="Data processing for sensor telemetry and logs">NUMPY &amp; PANDAS</span>
       </div>
     </div>
-    <div class="skill-box sb-mus"><h3>SYSTEMS & WEB</h3>
+    <div class="skill-box sb-mus"><h3>SYSTEMS &amp; WEB</h3>
       <div class="tags">
         <span class="tag" title="Embedded firmware and performance-critical CV">C++</span>
         <span class="tag" title="PdM dashboard and TorqueTrader frontend">REACT.JS</span>
@@ -366,32 +429,71 @@
   <!-- ============ DEVLOG ============ -->
   <header class="issue" id="devlog"><span class="issue-tag">ISSUE #05</span><h2>DEVLOG</h2></header>
   <div class="drop reveal"><div class="panel pixel blog"><div class="panel-in">
-    <div class="blog-post">
+    <p style="font-family:'Press Start 2P'; font-size:9px; color:var(--teal); margin-bottom:24px;">▸ CLICK ANY PANEL TO OPEN THE FULL LOG</p>
+
+    <article class="blog-post" data-log="log-cv" tabindex="0" role="button" aria-label="Read full log: Why I Built Drift-Sense Without Deep Learning">
       <span class="blog-date">AUG 17, 2026</span>
       <h3 class="blog-title">Why I Built Drift-Sense Without Deep Learning</h3>
       <p>Everyone reaches for PyTorch these days, but in semiconductor manufacturing, deterministic latency matters more than a 0.1% accuracy bump. Here's why classical CV (NCC + RANSAC) still rules the wafer fab...</p>
-    </div>
-    <div class="blog-post">
+      <span class="read-hint">READ FULL LOG ▸</span>
+    </article>
+
+    <article class="blog-post" data-log="log-xai" tabindex="0" role="button" aria-label="Read full log: Black-Box Models Don't Survive Safety-Critical Reviews">
       <span class="blog-date">JUL 28, 2026</span>
       <h3 class="blog-title">Black-Box Models Don't Survive Safety-Critical Reviews</h3>
       <p>An R² of 0.996 means nothing if the chief engineer can't ask "why?" — how SHAP turned my naval RUL model from a number-generator into an auditable diagnostic system...</p>
-    </div>
-    <div class="blog-post">
+      <span class="read-hint">READ FULL LOG ▸</span>
+    </article>
+
+    <article class="blog-post" data-log="log-thd" tabindex="0" role="button" aria-label="Read full log: Why THD Curves Matter More Than Efficiency Numbers in GaN Microinverters">
       <span class="blog-date">DEC 2026</span>
       <h3 class="blog-title">Why THD Curves Matter More Than Efficiency Numbers in GaN Microinverters</h3>
       <p>Lessons from replicating IQ9-class SPWM behavior in MATLAB before touching hardware.</p>
-    </div>
+      <span class="read-hint">READ FULL LOG ▸</span>
+    </article>
   </div></div></div>
+
+  <!-- ============ SIDE QUESTS ============ -->
+  <header class="issue" id="quests"><span class="issue-tag">ISSUE #06</span><h2>SIDE QUESTS</h2></header>
+  <div class="drop reveal"><div class="panel pixel proj glow-cyan">
+    <div class="strip strip-blue"><span>SOLAR PV MANUFACTURING</span><span>TECHNO-ECONOMIC FEASIBILITY</span></div>
+    <div class="panel-in">
+      <p>An industrial-management feasibility study on entering India's solar PV supply chain — deliberately
+      skipping polysilicon, wafers and cells, and targeting the <b>balance-of-module supplier layer</b> instead:
+      aluminium frame conversion first, junction-box assembly second. Written as an investment decision document,
+      not a pitch deck.</p>
+      <p class="metric-box m-cyan"><strong>Recommended a staged ₹35 lakh / 90-day validation gate before releasing an indicative ₹26 crore project envelope.</strong></p>
+      <ul>
+        <li>Screened six value-chain segments on capital intensity, process complexity and qualification barriers — rejected upstream as a capital trap for a first-time entrant.</li>
+        <li>Modelled a <b>2,500 t/yr</b> frame line and <b>1.5 M unit/yr</b> junction-box line, with a cash break-even near <b>667 t/yr</b> at ₹60/kg contribution.</li>
+        <li>Separated aluminium <b>material value from conversion premium</b> with an index-linked pass-through to protect margin against commodity swings.</li>
+        <li>Flagged the report's own limits: planning estimates, not vendor quotes — no defensible IRR/NPV without a monthly cash-flow model.</li>
+      </ul>
+      <div class="facts" style="margin-top:20px">
+        <div class="fact"><b>ENVELOPE</b>₹26.0 Cr indicative</div>
+        <div class="fact"><b>FIRST GATE</b>₹35 L · 90 days</div>
+        <div class="fact"><b>BREAK-EVEN</b>~667 t/yr (cash)</div>
+        <div class="fact"><b>COURSE</b>Industrial Mgmt · VJTI</div>
+      </div>
+      <div class="tags"><span class="tag t3">TECHNO-ECONOMIC ANALYSIS</span><span class="tag">MANUFACTURING STRATEGY</span><span class="tag t2">SOLAR PV</span><span class="tag t4">RISK GATING</span></div>
+      <div class="btn-row">
+        <button class="btn btn-teal" data-log="log-solar">READ SUMMARY</button>
+        <a class="btn btn-mustard" href="Shubh_Garg_Solar_PV_Feasibility_2026.pdf" target="_blank" rel="noopener noreferrer">VIEW FULL REPORT</a>
+      </div>
+    </div>
+  </div></div>
 
   <!-- ============ CONTACT ============ -->
   <header class="issue" id="contact"><span class="issue-tag">FINAL ISSUE</span><h2>CONTACT</h2></header>
   <div class="drop reveal"><div class="panel pixel contact glow-fire"><div class="panel-in">
     <h2>SEEKING SUMMER 2027 INTERNSHIPS</h2>
-    <p>Open to Summer 2027 internships in power electronics, robotics, and semiconductor manufacturing. Get in touch to discuss research, collabs, or technical engineering — my inbox is open. Send a transmission and I'll respond faster than a buck converter.</p>
+    <p>Open to Summer 2027 internships in power electronics, robotics, and semiconductor manufacturing.
+    Research, collabs, or a good technical argument — my inbox is open. Send a transmission and I'll respond
+    faster than a buck converter.</p>
     <div class="btn-row" style="justify-content:center">
       <a class="btn btn-mustard" href="mailto:gargshubh2373@gmail.com?subject=Summer%202027%20Internship%20Inquiry%20-%20Shubh%20Garg" style="color: var(--ink-dark);">GET IN TOUCH</a>
-      <a class="btn btn-paper" href="https://github.com/DoctorDisco23" target="_blank" style="color: var(--ink);">GITHUB</a>
-      <a class="btn btn-teal glow-cyan" href="https://www.linkedin.com/in/shubh-garg-85a089318/" target="_blank" style="color: #fff;">LINKEDIN</a>
+      <a class="btn btn-paper" href="https://github.com/DoctorDisco23" target="_blank" rel="noopener noreferrer" style="color: var(--ink);">GITHUB</a>
+      <a class="btn btn-teal" href="https://www.linkedin.com/in/shubh-garg-85a089318/" target="_blank" rel="noopener noreferrer" style="color:#fff;">LINKEDIN</a>
     </div>
   </div></div></div>
 
@@ -399,10 +501,241 @@
 
 <footer>
   <small>© 2026 SHUBH GARG · Hand-built with pure HTML/CSS · No frameworks were harmed</small>
-  <small style="margin-top: 8px;">Open to Summer 2027 internships in power electronics, robotics, and semiconductor manufacturing.</small>
+  <small style="margin-top:8px">Open to Summer 2027 internships in power electronics, robotics, and semiconductor manufacturing.</small>
 </footer>
 
+<!-- ============ MODAL ============ -->
+<div class="modal-overlay" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-hidden="true">
+  <div class="modal-panel pixel">
+    <div class="modal-bar" id="modal-bar">
+      <span id="modal-title">DEVLOG</span>
+      <button class="modal-close" id="modal-close" aria-label="Close log">✕ ESC</button>
+    </div>
+    <div class="modal-body" id="modal-body"></div>
+  </div>
+</div>
+
+<!-- ============ LOG CONTENT ============ -->
+<template id="log-cv">
+  <span class="log-date">AUG 17, 2026 · 6 MIN READ</span>
+  <h3 class="log-h">Why I Built Drift-Sense Without Deep Learning</h3>
+
+  <p>When I started Drift-Sense, the obvious move was to fine-tune a segmentation network and call it a day.
+  I didn't. Not because deep learning is bad, but because the problem I was solving had a very specific
+  shape: <b>re-locate a known microscopic wafer site inside a highly periodic layout, with sub-pixel
+  confidence, on a machine that can't stall.</b> That's a registration problem, not a recognition problem.</p>
+
+  <div class="log-stats">
+    <div class="log-stat"><b>MEAN ERROR</b><span>0.031 px</span></div>
+    <div class="log-stat"><b>HIT RATE ≤1px</b><span>100%</span></div>
+    <div class="log-stat"><b>TEST CASES</b><span>40</span></div>
+    <div class="log-stat"><b>TRAINING DATA</b><span>NONE</span></div>
+  </div>
+
+  <h4>THE PERIODICITY TRAP</h4>
+  <p>DRAM arrays and FinFET grids are, visually, the worst possible input for naive template matching.
+  A DRAM cell repeats every few dozen pixels. Normalized Cross-Correlation doesn't return one confident
+  peak — it returns a <em>lattice</em> of nearly identical peaks. Pick the wrong one and you're off by an
+  entire pitch, which in fab terms means you've inspected the wrong structure and confidently reported
+  a clean result. That's the failure mode that actually matters: not blur, not noise, but
+  <b>plausible-looking catastrophic misalignment</b>.</p>
+
+  <blockquote>A 0.1% accuracy bump is worthless if the 0.1% failure is a whole-pitch jump nobody catches.</blockquote>
+
+  <h4>WHAT THE PIPELINE ACTUALLY DOES</h4>
+  <ol>
+    <li><b>Adaptive preprocessing</b> — contrast normalization so the correlation surface isn't dominated by illumination gradients.</li>
+    <li><b>Multi-scale NCC</b> — coarse-to-fine search to get into the right neighbourhood without brute-forcing full resolution.</li>
+    <li><b>Periodicity-aware re-verification</b> — estimate the local repeat pitch, then explicitly test whether the top candidate is offset by an integer multiple of it. This is the step that kills lattice ambiguity.</li>
+    <li><b>ORB + RANSAC fallback</b> — when correlation confidence collapses (low texture, damage, rotation), fall back to geometric feature consensus instead of trusting a weak peak.</li>
+    <li><b>2D quadratic-surface sub-pixel refinement</b> — fit a paraboloid to the correlation neighbourhood and solve for its analytic maximum. This is where 0.4 px becomes 0.03 px.</li>
+  </ol>
+
+  <h4>WHY DETERMINISM WON</h4>
+  <p>Three reasons, in order of how much they'd matter to a fab process engineer:</p>
+  <ul>
+    <li><b>Bounded latency.</b> No GPU, no model load, no warm-up. Worst-case runtime is a function of search window size, which I control. A tool that blocks on inference is a tool that blocks the line.</li>
+    <li><b>Reproducibility.</b> Everything is seeded (<code>seed(42)</code>). Same input, same output, bit-for-bit. When a process engineer asks "why did this run differ from Tuesday's?", "the model was updated" is not an acceptable answer.</li>
+    <li><b>Zero-shot deployment.</b> A new wafer layout doesn't need labelled data or a retraining cycle. It needs a template. That's a minutes-long change, not a weeks-long one.</li>
+  </ul>
+
+  <h4>WHAT I'M NOT CLAIMING</h4>
+  <p>The 40 test cases are <b>synthetic</b>. That's a controlled benchmark I built to stress periodicity,
+  noise and drift — it is not a claim about production wafer imagery with real optics, real contamination
+  and real stage backlash. Zero errors above 10 px on my benchmark means my ambiguity handling works on
+  the cases I designed to break it. The honest next step is real tool imagery and a per-layout failure
+  taxonomy, not a bigger number on a slide.</p>
+
+  <p class="log-foot">Takeaway: match the method to the failure cost. If the expensive mistake is a confident
+  wrong answer, buy determinism before you buy accuracy.</p>
+</template>
+
+<template id="log-xai">
+  <span class="log-date">JUL 28, 2026 · 7 MIN READ</span>
+  <h3 class="log-h">Black-Box Models Don't Survive Safety-Critical Reviews</h3>
+
+  <p>I got R² = 0.996 on Remaining Useful Life prediction for a naval propulsion dataset and felt great
+  about it for roughly a day. Then I imagined presenting it to a chief engineer and being asked one
+  question: <em>"Why does it think engine three has 40 hours left?"</em> I had no answer. The model was a
+  number generator wearing a lab coat.</p>
+
+  <div class="log-stats">
+    <div class="log-stat"><b>VALIDATION R²</b><span>0.996</span></div>
+    <div class="log-stat"><b>MODEL</b><span>RF REG.</span></div>
+    <div class="log-stat"><b>ATTRIBUTION</b><span>SHAP</span></div>
+    <div class="log-stat"><b>INPUTS</b><span>LOGS + TELEMETRY</span></div>
+  </div>
+
+  <h4>THE FUSION PROBLEM NOBODY PUTS IN THE README</h4>
+  <p>Telemetry is clean and numbered. Technician logs are neither. A log entry reads
+  <em>"port side exhaust temp creeping again, starboard fine"</em> — and a naive keyword matcher will happily
+  attach "exhaust temp" to whichever sensor column it finds first. Now you've trained a model that
+  correlates the <b>starboard</b> sensor with a <b>port</b> side fault, and it will be confidently wrong in a
+  way no aggregate metric will ever reveal.</p>
+  <p>So the NLP layer isn't sentiment or embeddings-for-vibes. It's a <b>spatial context resolver</b>:
+  extract the symptom, extract the side/zone qualifier, and map the pair onto the correct physical sensor
+  channel before anything reaches the regressor. Getting that mapping right did more for real-world
+  trustworthiness than any hyperparameter sweep.</p>
+
+  <h4>SHAP AS AN ENGINEERING ARTEFACT, NOT A PLOT</h4>
+  <p>I stopped treating SHAP as a notebook visual and started treating it as a deliverable. Every prediction
+  emits a per-instance attribution report: which sensors pushed RUL down, which pushed it up, and by how
+  much. That turns the output from <em>"RUL = 41 h"</em> into <em>"RUL = 41 h, driven primarily by rising
+  port-side exhaust temperature and falling turbocharger efficiency, partially offset by stable lube oil
+  pressure."</em></p>
+
+  <blockquote>The second sentence is something a engineer can argue with. That's the entire point.</blockquote>
+
+  <p>An auditable prediction has three properties a black box doesn't:</p>
+  <ul>
+    <li><b>Falsifiability</b> — a domain expert can say "that sensor was drifting, ignore it" and be right.</li>
+    <li><b>Traceability</b> — attributions can be logged alongside the prediction and reviewed after an incident.</li>
+    <li><b>Failure discovery</b> — if the model is leaning on a sensor that shouldn't physically matter, SHAP shows you the leak instead of hiding it behind a good R².</li>
+  </ul>
+
+  <h4>ABOUT THAT 0.996</h4>
+  <p>I want to be careful here, because this is exactly the number that gets people into trouble.
+  A near-perfect R² on a structured degradation dataset is a <b>prompt to go looking for leakage</b>, not a
+  trophy. The questions I ask myself: are features temporally downstream of the label? Is the split
+  random when it should be time-based or unit-based? Does the same physical unit appear in train and
+  validation? The reported figure is what the repository reports on its validation split — the number I'd
+  defend in a review is the one that survives a grouped, time-aware split on data the model has never seen.</p>
+
+  <p class="log-foot">Takeaway: in safety-critical work, explainability isn't a nice-to-have layered on top
+  of accuracy. It's the mechanism by which anyone is allowed to trust the accuracy at all.</p>
+</template>
+
+<template id="log-thd">
+  <span class="log-date">DEC 2026 · 6 MIN READ</span>
+  <h3 class="log-h">Why THD Curves Matter More Than Efficiency Numbers in GaN Microinverters</h3>
+
+  <p>Every microinverter datasheet leads with peak efficiency. Almost none lead with the shape of their
+  THD curve across load and modulation index. I think that's backwards — and I spent this project in
+  MATLAB proving to myself why, before I let myself spend money on hardware.</p>
+
+  <div class="log-stats">
+    <div class="log-stat"><b>TARGET THD</b><span>&lt; 5%</span></div>
+    <div class="log-stat"><b>SWEEP</b><span>mₐ 0.5→1.1</span></div>
+    <div class="log-stat"><b>FILTER</b><span>LC, 2nd ORDER</span></div>
+    <div class="log-stat"><b>PLATFORM</b><span>MATLAB + LTSPICE</span></div>
+  </div>
+
+  <h4>THE EFFICIENCY NUMBER IS A SINGLE POINT ON A CURVE</h4>
+  <p>"98.2% peak efficiency" is measured at one operating point, usually near rated load, usually at a
+  comfortable temperature. A rooftop PV system spends its life <em>nowhere near that point</em> — dawn,
+  cloud edges, partial shade, late afternoon. What actually determines delivered energy and grid
+  compliance is behaviour across the sweep. And the quantity that degrades fastest as you walk away from
+  the sweet spot isn't efficiency. It's <b>harmonic content</b>.</p>
+
+  <h4>WHAT THE MODULATION-INDEX SWEEP SHOWS</h4>
+  <p>In sinusoidal PWM, the modulation index mₐ sets the fundamental output amplitude. Three regimes,
+  three different problems:</p>
+  <ul>
+    <li><b>Low mₐ (light load / low irradiance):</b> the fundamental shrinks but switching-frequency harmonics don't shrink proportionally. THD as a percentage climbs hard. This is exactly where a solar inverter lives for hours a day.</li>
+    <li><b>Linear region (mₐ ≲ 1.0):</b> well-behaved, harmonics cluster around the carrier and its multiples, filter design is tractable.</li>
+    <li><b>Over-modulation (mₐ &gt; 1.0):</b> you buy fundamental amplitude by selling low-order harmonics — 3rd, 5th, 7th. Those sit close to the fundamental where an LC filter can't touch them without wrecking your phase response.</li>
+  </ul>
+
+  <blockquote>You can't filter your way out of low-order harmonics. You have to not generate them.</blockquote>
+
+  <h4>WHERE GaN CHANGES THE TRADE — AND WHERE IT DOESN'T</h4>
+  <p>GaN's low switching loss lets you push the carrier frequency up, which moves the harmonic cluster
+  higher, which lets you shrink the LC filter for the same attenuation. That's the real win: <b>smaller
+  magnetics, not a headline efficiency digit.</b></p>
+  <p>What GaN does <em>not</em> fix: dead-time distortion, low-order harmonics from over-modulation, and
+  the fact that a higher carrier makes <b>dv/dt and layout parasitics</b> your new dominant problem. Faster
+  edges mean filter self-resonance and EMI stop being second-order effects. Which is why I sized the filter
+  against cutoff <em>and</em> resonance <em>and</em> load-step response, then cross-checked the whole thing
+  in LTspice rather than trusting an idealised MATLAB transfer function.</p>
+
+  <h4>WHY A VIRTUAL INSTRUMENT FIRST</h4>
+  <p>Building the sweep as a reproducible MATLAB instrument meant I could break things for free. Wrong
+  cutoff, resonant peak sitting on a harmonic, THD blowing past 5% at mₐ = 0.6 — all of those were
+  discovered in simulation in seconds instead of as a hot, dead board on my desk. The &lt;5% target was
+  met across the intended operating range <b>in simulation</b>. Hardware will have opinions about that,
+  and I'd like to meet those opinions with a working baseline rather than a hypothesis.</p>
+
+  <p class="log-foot">Takeaway: efficiency tells you the best case. THD versus modulation index tells you
+  what the inverter does for the other 90% of its life. Design for the curve, not the point.</p>
+</template>
+
+<template id="log-solar">
+  <span class="log-date">2026–27 · INDUSTRIAL MANAGEMENT &amp; ENTREPRENEURSHIP · VJTI</span>
+  <h3 class="log-h">SuryaFrame Components: Saying No to ₹26 Crore</h3>
+
+  <p>This was a course project with a real decision attached: should a first-time entrant build
+  manufacturing capacity in India's solar PV supply chain, and if so, where? The interesting part wasn't
+  the market sizing. It was <b>disciplining myself to reject the exciting answer.</b></p>
+
+  <div class="log-stats">
+    <div class="log-stat"><b>ENVELOPE</b><span>₹26.0 Cr</span></div>
+    <div class="log-stat"><b>RECOMMENDED</b><span>₹35 L</span></div>
+    <div class="log-stat"><b>VALIDATION</b><span>90 DAYS</span></div>
+    <div class="log-stat"><b>BREAK-EVEN</b><span>~667 t/yr</span></div>
+  </div>
+
+  <h4>THE GAP IS REAL. THE OPPORTUNITY IS NOT AUTOMATICALLY YOURS.</h4>
+  <p>India has strong downstream module capacity and weak upstream polysilicon/wafer capacity. Policy
+  documents describe that as a strategic vulnerability, and they're right. But a national gap is not a
+  business case. Polysilicon and wafers need specialised process know-how, enormous utility scale and
+  capital that a new entrant simply doesn't have. Solar glass needs continuous furnace economics.
+  Cells need a technology partner. Every one of those is a capital trap dressed up as a national mission.</p>
+
+  <h4>WHAT I PICKED INSTEAD</h4>
+  <ul>
+    <li><b>Phase 1 — aluminium frame conversion.</b> Buy certified extrusions, own the precision cutting, machining, corner assembly and inspection. Outsource anodising so I don't inherit an effluent treatment plant.</li>
+    <li><b>Phase 2 — junction-box assembly.</b> Only after frames are stable and two customers show credible demand. Buy qualified housings and diodes; own potting, curing and electrical test. No injection moulding at launch.</li>
+  </ul>
+  <p>Both sell to module manufacturers without owning a module line. Both let me differentiate on
+  lead time, traceability and drawing discipline rather than on being the cheapest — a race I'd lose.</p>
+
+  <h4>THE TWO NUMBERS THAT ACTUALLY MATTER</h4>
+  <p><b>Working capital, not capex, is what kills this business.</b> Of the ₹26 Cr envelope, ₹12 Cr is
+  fixed assets but ₹8 Cr is working capital and ₹6 Cr is contingency. Aluminium is a commodity bought on
+  short terms and sold to large buyers on long ones. That gap is the business.</p>
+  <p>And the margin has to be structurally protected: frame quotes must <b>separate material value from
+  conversion premium</b> with an index-linked pass-through. Otherwise one aluminium spike erases a year
+  of conversion margin, and no amount of operational excellence saves you.</p>
+
+  <h4>WHY I RECOMMENDED ₹35 LAKH INSTEAD OF ₹26 CRORE</h4>
+  <p>Because the load-bearing assumptions were unvalidated: customer qualification timelines, repeat
+  volumes, pass-through acceptance, and the durability of a ₹60/kg conversion margin under competitive
+  pressure. So the recommendation is a 90-day gate — sample frames, two active customer evaluation
+  pathways, three written demand indications, two qualified extrusion sources, three comparable machinery
+  quotes — and only then release the larger envelope.</p>
+
+  <blockquote>The most useful thing a feasibility report can do is cap the downside of being wrong.</blockquote>
+
+  <p>I also refused to publish an IRR or NPV. Without monthly unlevered cash flows, a real debt schedule,
+  maintenance capex and an agreed discount rate, those numbers would be false precision. Same instinct as
+  refusing to quote a THD figure I haven't swept: <b>don't report a number you can't defend.</b></p>
+
+  <p class="log-foot">Full report available as a PDF — includes segment screening, phased timeline with
+  go/no-go gates, quality management plan and indicative five-year operating projection.</p>
+</template>
+
 <script>
+  // Typewriter
   const ROLES=["ELECTRICAL ENGINEERING @ VJTI","COMPUTER VISION TINKERER","EXPLAINABLE-ML BUILDER","SIGNAL & SYSTEMS NERD","POWER ELECTRONICS NERD"];
   const el=document.getElementById("typed");let ri=0,ci=0,del=false;
   (function tick(){
@@ -413,19 +746,75 @@
     else if(ci>0){ci--;setTimeout(tick,35);}
     else{del=false;ri=(ri+1)%ROLES.length;setTimeout(tick,300);}
   })();
+
+  // Scroll reveal
   const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add("in")),{threshold:.12});
   document.querySelectorAll(".reveal").forEach(n=>io.observe(n));
+
+  // Theme toggle
   const themeBtn=document.getElementById('theme-btn'),themeIcon=document.getElementById('theme-icon'),themeText=document.getElementById('theme-text'),htmlEl=document.documentElement;
   let currentTheme=localStorage.getItem('theme')||'night';
   htmlEl.setAttribute('data-theme',currentTheme);updateToggleUI(currentTheme);
   themeBtn.addEventListener('click',()=>{currentTheme=currentTheme==='night'?'day':'night';htmlEl.setAttribute('data-theme',currentTheme);localStorage.setItem('theme',currentTheme);updateToggleUI(currentTheme);});
   function updateToggleUI(t){if(t==='night'){themeIcon.textContent='☀️';themeText.textContent='DAY';}else{themeIcon.textContent='🌙';themeText.textContent='NIGHT';}}
+
+  // Mario ?-block avatar boing + coin pop
   const avatar=document.getElementById('avatar');
   avatar.addEventListener('click',()=>{
     avatar.classList.remove('boing');void avatar.offsetWidth;avatar.classList.add('boing');
     const c=document.createElement('span');c.className='coin';c.textContent='⚡';
     avatar.appendChild(c);setTimeout(()=>c.remove(),700);
   });
+
+  // ===== DEVLOG MODAL =====
+  (function(){
+    const overlay=document.getElementById('modal'),
+          panelBody=document.getElementById('modal-body'),
+          bar=document.getElementById('modal-bar'),
+          titleEl=document.getElementById('modal-title'),
+          closeBtn=document.getElementById('modal-close');
+    let lastFocus=null;
+
+    const META={
+      'log-cv'  :{title:'DEVLOG #01 — COMPUTER VISION', cls:''},
+      'log-xai' :{title:'DEVLOG #02 — EXPLAINABLE ML',  cls:'cyan'},
+      'log-thd' :{title:'DEVLOG #03 — POWER ELECTRONICS',cls:'mus'},
+      'log-solar':{title:'SIDE QUEST — SOLAR PV FEASIBILITY', cls:'cyan'}
+    };
+
+    function open(id){
+      const tpl=document.getElementById(id);
+      if(!tpl) return;
+      const m=META[id]||{title:'DEVLOG',cls:''};
+      titleEl.textContent=m.title;
+      bar.className='modal-bar '+m.cls;
+      panelBody.innerHTML='';
+      panelBody.appendChild(tpl.content.cloneNode(true));
+      panelBody.scrollTop=0;
+      lastFocus=document.activeElement;
+      overlay.classList.add('open');
+      overlay.setAttribute('aria-hidden','false');
+      document.body.classList.add('modal-lock');
+      setTimeout(()=>closeBtn.focus(),120);
+    }
+    function close(){
+      overlay.classList.remove('open');
+      overlay.setAttribute('aria-hidden','true');
+      document.body.classList.remove('modal-lock');
+      setTimeout(()=>{panelBody.innerHTML='';},320);
+      if(lastFocus) lastFocus.focus();
+    }
+
+    document.querySelectorAll('[data-log]').forEach(node=>{
+      node.addEventListener('click',()=>open(node.dataset.log));
+      node.addEventListener('keydown',e=>{
+        if(e.key==='Enter'||e.key===' '){e.preventDefault();open(node.dataset.log);}
+      });
+    });
+    closeBtn.addEventListener('click',close);
+    overlay.addEventListener('click',e=>{if(e.target===overlay)close();});
+    document.addEventListener('keydown',e=>{if(e.key==='Escape'&&overlay.classList.contains('open'))close();});
+  })();
 </script>
 </body>
 </html>
