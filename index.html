@@ -247,102 +247,157 @@
     * { animation: none !important; transition: none !important; }
     .reveal { opacity: 1; transform: none; }
   }
-/* ===== TARDIS ===== */
-.tardis-wrap {
-  position: fixed;
-  bottom: 28px;
-  right: 28px;
-  z-index: 6;
-  pointer-events: none;
-  opacity: 0.55;
-  animation: tardis-bob 6s ease-in-out infinite;
-  perspective: 400px;
-}
-.tardis {
-  width: 42px;
-  height: 64px;
-  position: relative;
-  transform-style: preserve-3d;
-  animation: tardis-spin 14s linear infinite;
-}
-.tardis-body {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, #1e3a8a 0%, #1e40af 50%, #1e3a8a 100%);
-  border: 2px solid #0c1e4d;
-  border-radius: 2px;
-  box-shadow: inset -4px 0 0 rgba(0,0,0,.3), inset 4px 0 0 rgba(255,255,255,.08);
-  backface-visibility: hidden;
-}
-.tardis-sign {
-  position: absolute;
-  top: 4px; left: 4px; right: 4px;
-  height: 5px;
-  background: #f8fafc;
-  border: 1px solid #0c1e4d;
-}
-.tardis-windows {
-  position: absolute;
-  top: 13px; left: 0; right: 0;
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 2px;
-  padding: 0 4px;
-}
-.tardis-windows span {
-  height: 6px;
-  background: #fef3c7;
-  border: 1px solid #0c1e4d;
-  box-shadow: 0 0 3px rgba(254, 243, 199, .6);
-}
-.tardis-panels {
-  position: absolute;
-  top: 23px; left: 4px; right: 4px; bottom: 4px;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  grid-template-rows: repeat(4, 1fr);
-  gap: 2px;
-}
-.tardis-panels span {
-  background: rgba(0,0,0,.22);
-  border: 1px solid #0c1e4d;
-}
-.tardis-roof {
-  position: absolute;
-  top: -5px; left: -2px; right: -2px;
-  height: 5px;
-  background: #1e3a8a;
-  border: 2px solid #0c1e4d;
-  clip-path: polygon(12% 100%, 0 100%, 22% 0, 78% 0, 100% 100%, 88% 100%);
-}
-.tardis-lamp {
-  position: absolute;
-  top: -13px; left: 50%;
-  transform: translateX(-50%);
-  width: 6px; height: 6px;
-  background: #fef3c7;
-  border: 1px solid #0c1e4d;
-  border-radius: 50%;
-  animation: tardis-blink 1.8s ease-in-out infinite;
-}
-@keyframes tardis-spin {
-  from { transform: rotateY(0deg); }
-  to   { transform: rotateY(360deg); }
-}
-@keyframes tardis-bob {
-  0%, 100% { transform: translateY(0); }
-  50%      { transform: translateY(-10px); }
-}
-@keyframes tardis-blink {
-  0%, 100% { opacity: 1;   box-shadow: 0 0 10px 3px rgba(254, 243, 199, .9); }
-  50%      { opacity: .35; box-shadow: 0 0 2px 1px rgba(254, 243, 199, .2); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .tardis-wrap, .tardis, .tardis-lamp { animation: none !important; }
-}
-@media (max-width: 820px) {
-  .tardis-wrap { bottom: 14px; right: 14px; transform: scale(.85); }
-}
+
+  /* ===== 3D ORBITING TARDIS ===== */
+  .tardis-orbit {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    overflow: hidden;
+    perspective: 1200px;
+  }
+
+  .tardis-path {
+    position: absolute;
+    width: 80px;
+    height: 120px;
+    animation: orbit-path 28s linear infinite;
+    transform-style: preserve-3d;
+  }
+
+  @keyframes orbit-path {
+    0%   { top: 15%; left: 15%; transform: rotateY(0deg) rotateX(5deg); }
+    25%  { top: 15%; left: 85%; transform: rotateY(90deg) rotateX(5deg); }
+    50%  { top: 85%; left: 85%; transform: rotateY(180deg) rotateX(5deg); }
+    75%  { top: 85%; left: 15%; transform: rotateY(270deg) rotateX(5deg); }
+    100% { top: 15%; left: 15%; transform: rotateY(360deg) rotateX(5deg); }
+  }
+
+  .tardis-3d {
+    position: relative;
+    width: 80px;
+    height: 120px;
+    transform-style: preserve-3d;
+  }
+
+  .tardis-3d .face {
+    position: absolute;
+    background: linear-gradient(180deg, #1e3a8a 0%, #1e40af 50%, #1e3a8a 100%);
+    border: 3px solid #0c1e4d;
+    box-shadow: inset 0 0 20px rgba(0,0,0,.3);
+  }
+
+  .tardis-3d .face.front {
+    width: 80px;
+    height: 120px;
+    transform: translateZ(40px);
+  }
+
+  .tardis-3d .face.back {
+    width: 80px;
+    height: 120px;
+    transform: translateZ(-40px) rotateY(180deg);
+  }
+
+  .tardis-3d .face.left {
+    width: 80px;
+    height: 120px;
+    transform: translateX(-40px) rotateY(-90deg);
+  }
+
+  .tardis-3d .face.right {
+    width: 80px;
+    height: 120px;
+    transform: translateX(40px) rotateY(90deg);
+  }
+
+  .tardis-3d .face.top {
+    width: 80px;
+    height: 80px;
+    transform: translateY(-60px) rotateX(90deg);
+    background: #1e3a8a;
+  }
+
+  /* Front face details */
+  .tardis-3d .tardis-sign {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    right: 8px;
+    height: 8px;
+    background: #f8fafc;
+    border: 2px solid #0c1e4d;
+  }
+
+  .tardis-3d .tardis-windows {
+    position: absolute;
+    top: 22px;
+    left: 0;
+    right: 0;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 3px;
+    padding: 0 8px;
+  }
+
+  .tardis-3d .tardis-windows span {
+    height: 10px;
+    background: #fef3c7;
+    border: 2px solid #0c1e4d;
+    box-shadow: 0 0 6px rgba(254, 243, 199, .8);
+  }
+
+  .tardis-3d .tardis-panels {
+    position: absolute;
+    top: 40px;
+    left: 8px;
+    right: 8px;
+    bottom: 8px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: repeat(4, 1fr);
+    gap: 3px;
+  }
+
+  .tardis-3d .tardis-panels span {
+    background: rgba(0,0,0,.25);
+    border: 2px solid #0c1e4d;
+  }
+
+  /* Blinking lamp */
+  .tardis-3d .tardis-lamp-3d {
+    position: absolute;
+    top: -14px;
+    left: 50%;
+    transform: translateX(-50%) translateZ(0);
+    width: 12px;
+    height: 12px;
+    background: #fef3c7;
+    border: 2px solid #0c1e4d;
+    border-radius: 50%;
+    animation: lamp-blink 1.8s ease-in-out infinite;
+    z-index: 10;
+  }
+
+  @keyframes lamp-blink {
+    0%, 100% { 
+      opacity: 1; 
+      box-shadow: 0 0 16px 6px rgba(254, 243, 199, .95), 0 0 30px 10px rgba(254, 243, 199, .4);
+    }
+    50% { 
+      opacity: .4; 
+      box-shadow: 0 0 4px 2px rgba(254, 243, 199, .3);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .tardis-path, .tardis-3d .tardis-lamp-3d { animation: none !important; }
+  }
+
+  @media (max-width: 820px) {
+    .tardis-path { transform: scale(.7); }
+  }
 </style>
 </head>
 <body>
@@ -906,17 +961,27 @@
     document.addEventListener('keydown',e=>{if(e.key==='Escape'&&overlay.classList.contains('open'))close();});
   })();
 </script>
-<!-- TARDIS easter egg -->
-<div class="tardis-wrap" aria-hidden="true">
-  <div class="tardis">
-    <div class="tardis-lamp"></div>
-    <div class="tardis-roof"></div>
-    <div class="tardis-body">
-      <div class="tardis-sign"></div>
-      <div class="tardis-windows"><span></span><span></span><span></span><span></span></div>
-      <div class="tardis-panels"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+
+<!-- 3D TARDIS orbiting the page -->
+<div class="tardis-orbit" aria-hidden="true">
+  <div class="tardis-path">
+    <div class="tardis-3d">
+      <div class="face front">
+        <div class="tardis-sign"></div>
+        <div class="tardis-windows"><span></span><span></span><span></span><span></span></div>
+        <div class="tardis-panels">
+          <span></span><span></span><span></span><span></span>
+          <span></span><span></span><span></span><span></span>
+        </div>
+      </div>
+      <div class="face back"></div>
+      <div class="face left"></div>
+      <div class="face right"></div>
+      <div class="face top"></div>
+      <div class="tardis-lamp-3d"></div>
     </div>
   </div>
 </div>
+
 </body>
 </html>
