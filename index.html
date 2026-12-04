@@ -247,6 +247,102 @@
     * { animation: none !important; transition: none !important; }
     .reveal { opacity: 1; transform: none; }
   }
+/* ===== TARDIS ===== */
+.tardis-wrap {
+  position: fixed;
+  bottom: 28px;
+  right: 28px;
+  z-index: 6;
+  pointer-events: none;
+  opacity: 0.55;
+  animation: tardis-bob 6s ease-in-out infinite;
+  perspective: 400px;
+}
+.tardis {
+  width: 42px;
+  height: 64px;
+  position: relative;
+  transform-style: preserve-3d;
+  animation: tardis-spin 14s linear infinite;
+}
+.tardis-body {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, #1e3a8a 0%, #1e40af 50%, #1e3a8a 100%);
+  border: 2px solid #0c1e4d;
+  border-radius: 2px;
+  box-shadow: inset -4px 0 0 rgba(0,0,0,.3), inset 4px 0 0 rgba(255,255,255,.08);
+  backface-visibility: hidden;
+}
+.tardis-sign {
+  position: absolute;
+  top: 4px; left: 4px; right: 4px;
+  height: 5px;
+  background: #f8fafc;
+  border: 1px solid #0c1e4d;
+}
+.tardis-windows {
+  position: absolute;
+  top: 13px; left: 0; right: 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2px;
+  padding: 0 4px;
+}
+.tardis-windows span {
+  height: 6px;
+  background: #fef3c7;
+  border: 1px solid #0c1e4d;
+  box-shadow: 0 0 3px rgba(254, 243, 199, .6);
+}
+.tardis-panels {
+  position: absolute;
+  top: 23px; left: 4px; right: 4px; bottom: 4px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: repeat(4, 1fr);
+  gap: 2px;
+}
+.tardis-panels span {
+  background: rgba(0,0,0,.22);
+  border: 1px solid #0c1e4d;
+}
+.tardis-roof {
+  position: absolute;
+  top: -5px; left: -2px; right: -2px;
+  height: 5px;
+  background: #1e3a8a;
+  border: 2px solid #0c1e4d;
+  clip-path: polygon(12% 100%, 0 100%, 22% 0, 78% 0, 100% 100%, 88% 100%);
+}
+.tardis-lamp {
+  position: absolute;
+  top: -13px; left: 50%;
+  transform: translateX(-50%);
+  width: 6px; height: 6px;
+  background: #fef3c7;
+  border: 1px solid #0c1e4d;
+  border-radius: 50%;
+  animation: tardis-blink 1.8s ease-in-out infinite;
+}
+@keyframes tardis-spin {
+  from { transform: rotateY(0deg); }
+  to   { transform: rotateY(360deg); }
+}
+@keyframes tardis-bob {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-10px); }
+}
+@keyframes tardis-blink {
+  0%, 100% { opacity: 1;   box-shadow: 0 0 10px 3px rgba(254, 243, 199, .9); }
+  50%      { opacity: .35; box-shadow: 0 0 2px 1px rgba(254, 243, 199, .2); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tardis-wrap, .tardis, .tardis-lamp { animation: none !important; }
+}
+@media (max-width: 820px) {
+  .tardis-wrap { bottom: 14px; right: 14px; transform: scale(.85); }
+}
 </style>
 </head>
 <body>
@@ -810,5 +906,17 @@
     document.addEventListener('keydown',e=>{if(e.key==='Escape'&&overlay.classList.contains('open'))close();});
   })();
 </script>
+<!-- TARDIS easter egg -->
+<div class="tardis-wrap" aria-hidden="true">
+  <div class="tardis">
+    <div class="tardis-lamp"></div>
+    <div class="tardis-roof"></div>
+    <div class="tardis-body">
+      <div class="tardis-sign"></div>
+      <div class="tardis-windows"><span></span><span></span><span></span><span></span></div>
+      <div class="tardis-panels"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+    </div>
+  </div>
+</div>
 </body>
 </html>
