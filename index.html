@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Shubh Garg | EE & AI/ML Undergrad | Wafer CV · Digital Twins · Power Electronics</title>
-<meta name="description" content="Deterministic computer vision for wafer alignment achieving 0.031 pixel mean error. Explainable digital twins for predictive maintenance with R-squared of 0.996. SPWM inverter harmonic analysis and LC filter sizing for GaN power stages.">
+<meta name="description" content="Deterministic computer vision for wafer alignment achieving 0.068 px median error. Explainable digital twins for predictive maintenance with R-squared of 0.996. SPWM inverter harmonic analysis and LC filter sizing for GaN power stages.">
 <meta property="og:title" content="Shubh Garg | EE & AI/ML Undergrad">
-<meta property="og:description" content="Deterministic computer vision for wafer alignment achieving 0.031 pixel mean error. Explainable digital twins for predictive maintenance with R-squared of 0.996. SPWM inverter harmonic analysis and LC filter sizing for GaN power stages.">
+<meta property="og:description" content="Deterministic computer vision for wafer alignment achieving 0.068 px median error. Explainable digital twins for predictive maintenance with R-squared of 0.996. SPWM inverter harmonic analysis and LC filter sizing for GaN power stages.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -284,7 +284,7 @@
       <h2 class="subtitle">ELECTRICAL ENGINEERING &amp; AI/ML UNDERGRADUATE AT VJTI MUMBAI, CLASS OF 2028.</h2>
       <div class="type-line">&gt; <span id="typed"></span><span class="cursor"></span></div>
       <p class="value-prop">
-        Deterministic computer vision for wafer alignment achieving <span class="highlight">0.031 pixel mean error</span>.
+        Deterministic computer vision for wafer alignment achieving <span class="highlight">0.068 px median error</span>.
         Explainable digital twins for predictive maintenance with <span class="highlight">R-squared of 0.996</span>.
         SPWM inverter harmonic analysis and LC filter sizing for GaN power stages.
       </p>
@@ -327,14 +327,15 @@
     <div class="panel-in">
       <p>A deterministic, <b>zero-shot computer-vision engine</b> that re-locates microscopic wafer sites with
       <b>sub-pixel precision</b> — even inside highly periodic semiconductor layouts where classical template matching fails.</p>
-      <p class="metric-box m-red"><strong>0.031 px mean localization error across 40 synthetic test cases with 100% hit rate within 1 px.</strong></p>
+      <p class="metric-box m-red"><strong>0.068 px median localization error across 40 test cases with 77.5% hit rate within 0.5 px. Accepted predictions (n=450/600) average 0.278 px with 94.00% within 1.0 px.</strong></p>
       <ul>
-        <li>Multi-scale <b>Normalized Cross-Correlation</b> + periodicity-aware re-verification for DRAM/FinFET grids.</li>
+        <li>Multi-scale <b>Normalized Cross-Correlation</b> + periodicity-aware tie-breaking for DRAM/FinFET grids.</li>
         <li><b>ORB + RANSAC</b> geometric fallback and 2D quadratic-surface sub-pixel refinement.</li>
         <li>No training data, no GPU — pure signal processing, fully reproducible (<code>seed(42)</code>).</li>
       </ul>
       <div class="tags"><span class="tag">PYTHON</span><span class="tag t2">OPENCV</span><span class="tag t3">NUMPY</span><span class="tag t4">ZERO-SHOT</span></div>
       <div class="btn-row">
+        <a class="btn btn-red" href="Drift-Sense_v1.0_Analytical_Report.pdf" download>DOWNLOAD REPORT</a>
         <a class="btn btn-mustard" href="https://github.com/DoctorDisco23/drift-sense" target="_blank" rel="noopener noreferrer">SOURCE CODE</a>
         <a class="btn btn-paper" href="https://doctordisco23.github.io/drift-sense/" target="_blank" rel="noopener noreferrer">LIVE DOCS</a>
       </div>
@@ -416,6 +417,7 @@
         <span class="tag t2" title="PdM Random Forest regression and SHAP explainability">SCIKIT-LEARN &amp; SHAP</span>
         <span class="tag t2" title="Data processing for sensor telemetry and logs">NUMPY &amp; PANDAS</span>
         <span class="tag t2" title="Data visualization and plotting">MATPLOTLIB</span>
+        <span class="tag t2" title="Scientific image processing and registration baselines">SCIKIT-IMAGE</span>
       </div>
     </div>
     <div class="skill-box sb-mus"><h3>SYSTEMS &amp; WEB</h3>
@@ -423,6 +425,7 @@
         <span class="tag" title="Embedded firmware and performance-critical CV">C++</span>
         <span class="tag" title="PdM dashboard and TorqueTrader frontend">REACT.JS</span>
         <span class="tag" title="Version control for reproducible research">GIT/GITHUB</span>
+        <span class="tag" title="Technical report authoring and portfolio documentation">LATEX</span>
       </div>
     </div>
   </div>
@@ -430,6 +433,13 @@
   <!-- ============ DEVLOG ============ -->
   <header class="issue" id="devlog"><span class="issue-tag">ISSUE #05</span><h2>DEVLOG</h2></header>
   <div class="drop reveal"><div class="panel pixel blog"><div class="panel-in">
+    <article class="blog-post" data-log="log-report" tabindex="0" role="button" aria-label="Read full log: Writing 25 Pages About Where My Numbers Came From">
+      <span class="blog-date">DEC 18, 2026</span>
+      <h3 class="blog-title">Writing 25 Pages About Where My Numbers Came From</h3>
+      <p>Freezing code is easy; freezing claims is harder. How the Drift-Sense analytical report forced every metric to trace to a CSV — and what the audit caught before any reviewer did...</p>
+      <span class="read-hint">READ FULL LOG ▸</span>
+    </article>
+
     <article class="blog-post" data-log="log-cv" tabindex="0" role="button" aria-label="Read full log: Why I Built Drift-Sense Without Deep Learning">
       <span class="blog-date">AUG 17, 2026</span>
       <h3 class="blog-title">Why I Built Drift-Sense Without Deep Learning</h3>
@@ -514,6 +524,50 @@
 </div>
 
 <!-- ============ LOG CONTENT ============ -->
+<template id="log-report">
+  <span class="log-date">DEC 18, 2026 · 7 MIN READ</span>
+  <h3 class="log-h">Writing 25 Pages About Where My Numbers Came From</h3>
+
+  <p>When I froze Drift-Sense at v1.0.0, I assumed the documentation pass would be a week of light writing.
+  It became a <b>25-page analytical report</b> with fifteen tables, eight figures, five appendices and a rule
+  I refused to bend: every number in the prose must trace to a frozen CSV.</p>
+
+  <div class="log-stats">
+    <div class="log-stat"><b>PAGES</b><span>25</span></div>
+    <div class="log-stat"><b>TABLES</b><span>XV</span></div>
+    <div class="log-stat"><b>FIGURES</b><span>8</span></div>
+    <div class="log-stat"><b>UNSOURCED CLAIMS</b><span>0</span></div>
+  </div>
+
+  <h4>WHY A REPORT, NOT A README</h4>
+  <p>A README lists what works. A report has to survive a reviewer asking "why?" — so the derivations went in
+  the body: the quadratic sub-pixel fit and its motion-blur bias term, the ambiguity factor that collapses
+  when lattice teeth tie, the whitened cross-power spectrum that explains exactly why the DFT baseline loses
+  lock under blur. If the math is not inspectable, the accuracy claim is just a rumour with a decimal point.</p>
+
+  <h4>EVERY NUMBER TRACES TO A FILE</h4>
+  <p>Appendix B is a provenance registry: each claim, its value, its source file, and a "derived" flag when
+  the number is arithmetic on that file rather than a measurement. It also forced an uncomfortable honesty:
+  the clean benchmark mean (1.708 px) and the sweep's clean-condition mean (1.479 px) come from different
+  harness evaluations. I published both and merged neither.</p>
+
+  <h4>WHAT THE AUDIT CAUGHT</h4>
+  <p>My own figure script lied to me politely: one heatmap was simulated noise, three plots were empty axes
+  because column names had drifted, and a histogram double-plotted the same forty values under two labels.
+  A read-only fact-collector script plus a contact sheet of all eight figures caught every one before upload.
+  It also caught two textual errors I had carried for weeks: the sub-pixel rate is defined at 0.5 px, not 1 px,
+  and the tie tolerance is 0.03, not 0.05. Dashboards do not protect you from yourself; audits do.</p>
+
+  <h4>DISCLOSING YOUR OWN BUGS</h4>
+  <p>The generator updates <code>true_x</code> before computing <code>true_y</code>, so rotated-case ground
+  truth carries a small systematic offset — which explains why my three largest "easy" errors (0.212, 0.204,
+  0.193 px) are all rotated cases. Under a freeze you disclose, you do not patch. That paragraph costs me
+  nothing and buys the rest of the report its credibility.</p>
+
+  <p class="log-foot">Takeaway: freeze the code, then freeze the claims — and let the refusals count as results.
+  A metric you cannot trace is a rumour; a failure you can explain is evidence.</p>
+</template>
+
 <template id="log-cv">
   <span class="log-date">AUG 17, 2026 · 6 MIN READ</span>
   <h3 class="log-h">Why I Built Drift-Sense Without Deep Learning</h3>
@@ -524,9 +578,9 @@
   confidence, on a machine that can't stall.</b> That's a registration problem, not a recognition problem.</p>
 
   <div class="log-stats">
-    <div class="log-stat"><b>MEAN ERROR</b><span>0.031 px</span></div>
-    <div class="log-stat"><b>HIT RATE ≤1px</b><span>100%</span></div>
-    <div class="log-stat"><b>TEST CASES</b><span>40</span></div>
+    <div class="log-stat"><b>MEDIAN ERROR</b><span>0.068 px</span></div>
+    <div class="log-stat"><b>HIT RATE ≤0.5px</b><span>77.5%</span></div>
+    <div class="log-stat"><b>TEST CASES</b><span>40 + 600</span></div>
     <div class="log-stat"><b>TRAINING DATA</b><span>NONE</span></div>
   </div>
 
@@ -546,7 +600,7 @@
     <li><b>Multi-scale NCC</b> — coarse-to-fine search to get into the right neighbourhood without brute-forcing full resolution.</li>
     <li><b>Periodicity-aware re-verification</b> — estimate the local repeat pitch, then explicitly test whether the top candidate is offset by an integer multiple of it. This is the step that kills lattice ambiguity.</li>
     <li><b>ORB + RANSAC fallback</b> — when correlation confidence collapses (low texture, damage, rotation), fall back to geometric feature consensus instead of trusting a weak peak.</li>
-    <li><b>2D quadratic-surface sub-pixel refinement</b> — fit a paraboloid to the correlation neighbourhood and solve for its analytic maximum. This is where 0.4 px becomes 0.03 px.</li>
+    <li><b>2D quadratic-surface sub-pixel refinement</b> — fit a paraboloid to the correlation neighbourhood and solve for its analytic maximum. This is where 0.4 px becomes 0.07 px.</li>
   </ol>
 
   <h4>WHY DETERMINISM WON</h4>
@@ -560,9 +614,11 @@
   <h4>WHAT I'M NOT CLAIMING</h4>
   <p>The 40 test cases are <b>synthetic</b>. That's a controlled benchmark I built to stress periodicity,
   noise and drift — it is not a claim about production wafer imagery with real optics, real contamination
-  and real stage backlash. Zero errors above 10 px on my benchmark means my ambiguity handling works on
-  the cases I designed to break it. The honest next step is real tool imagery and a per-layout failure
-  taxonomy, not a bigger number on a slide.</p>
+  and real stage backlash. Nine of my 40 clean cases still mis-lock by whole pitches — and every one of them
+  is caught by the confidence contract and refused, not emitted. Across 600 degraded evaluations the engine
+  rejects 150 and keeps its accepted tail under 3.72 px. The ambiguity handling is real, but its actual
+  product is the refusal, not a perfect hit rate. The honest next step is real tool imagery and a per-layout
+  failure taxonomy, not a bigger number on a slide.</p>
 
   <p class="log-foot">Takeaway: match the method to the failure cost. If the expensive mistake is a confident
   wrong answer, buy determinism before you buy accuracy.</p>
@@ -770,6 +826,7 @@
     let lastFocus=null;
 
     const META={
+      'log-report':{title:'DEVLOG #00 — DOCUMENTATION DISCIPLINE', cls:''},
       'log-cv'  :{title:'DEVLOG #01 — COMPUTER VISION', cls:''},
       'log-xai' :{title:'DEVLOG #02 — EXPLAINABLE ML',  cls:'cyan'},
       'log-thd' :{title:'DEVLOG #03 — POWER ELECTRONICS',cls:'mus'},
@@ -812,4 +869,3 @@
 </script>
 </body>
 </html>
-
