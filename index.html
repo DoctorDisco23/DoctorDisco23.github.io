@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Shubh Garg | EE & AI/ML Undergrad | Wafer CV · Marine Propulsion R&amp;D · Power Electronics</title>
-<meta name="description" content="Deterministic computer vision for wafer alignment achieving 0.068 px median error. Research on physics-informed health estimation for marine propulsion. SPWM inverter harmonic analysis and LC filter sizing for GaN power stages.">
+<meta name="description" content="Classical image localisation for wafer inspection, evaluated on synthetic SEM-style images. Research on physics-informed health estimation for marine propulsion. SPWM inverter harmonic analysis and LC filter sizing for GaN power stages.">
 <meta property="og:title" content="Shubh Garg | EE & AI/ML Undergrad">
-<meta property="og:description" content="Deterministic computer vision for wafer alignment achieving 0.068 px median error. Research on physics-informed health estimation for marine propulsion. SPWM inverter harmonic analysis and LC filter sizing for GaN power stages.">
+<meta property="og:description" content="Classical image localisation for wafer inspection, evaluated on synthetic SEM-style images. Research on physics-informed health estimation for marine propulsion. SPWM inverter harmonic analysis and LC filter sizing for GaN power stages.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -306,7 +306,7 @@
       <h2 class="subtitle">ELECTRICAL ENGINEERING &amp; AI/ML UNDERGRADUATE AT VJTI MUMBAI, CLASS OF 2028.</h2>
       <div class="type-line">&gt; <span id="typed"></span><span class="cursor"></span></div>
       <p class="value-prop">
-        Deterministic computer vision for wafer alignment achieving <span class="highlight">0.068 px median error</span>.
+        Classical image localisation for wafer inspection, with <span class="highlight">synthetic benchmark results</span>.
         Research on <span class="highlight">physics-informed health estimation</span> for marine propulsion.
         SPWM inverter harmonic analysis and LC filter sizing for GaN power stages.
       </p>
@@ -345,21 +345,20 @@
 
   <!-- Drift-Sense -->
   <div class="drop reveal"><div class="panel pixel proj glow-fire">
-    <div class="strip strip-red"><span>★ FEATURED — DRIFT-SENSE</span><span>WAFER INSPECTION CV</span></div>
+    <div class="strip strip-red"><span>★ FEATURED — DRIFT-SENSE</span><span>FROZEN V1.0.0</span></div>
     <div class="panel-in">
-      <p>A deterministic, <b>zero-shot computer-vision engine</b> that re-locates microscopic wafer sites with
-      <b>sub-pixel precision</b> — even inside highly periodic semiconductor layouts where classical template matching fails.</p>
-      <p class="metric-box m-red"><strong>0.068 px median localization error across 40 test cases with 77.5% hit rate within 0.5 px. Accepted predictions (n=450/600) average 0.278 px with 94.00% within 1.0 px.</strong></p>
+      <p>A frozen classical computer vision research prototype for relocating reference sites in wafer inspection imagery. Evaluated on synthetic SEM-style images, it requires no model training or GPU.</p>
+      <p class="metric-box m-red"><strong>0.278 px mean localisation error among accepted cases at 75% coverage (450 of 600 case-condition pairs).</strong></p>
       <ul>
-        <li>Multi-scale <b>Normalized Cross-Correlation</b> + periodicity-aware tie-breaking for DRAM/FinFET grids.</li>
-        <li><b>ORB + RANSAC</b> geometric fallback and 2D quadratic-surface sub-pixel refinement.</li>
-        <li>No training data, no GPU — pure signal processing, fully reproducible (<code>seed(42)</code>).</li>
+        <li>Multi-scale normalized cross-correlation with periodicity-aware peak ranking.</li>
+        <li>Local NCC re-verification, parabolic sub-pixel refinement and optional ORB/RANSAC fallback.</li>
+        <li>Candidate coordinates carry a status and confidence. The synthetic sweep applied a downstream threshold.</li>
       </ul>
-      <div class="tags"><span class="tag">PYTHON</span><span class="tag t2">OPENCV</span><span class="tag t3">NUMPY</span><span class="tag t4">ZERO-SHOT</span></div>
+      <div class="tags"><span class="tag">PYTHON</span><span class="tag t2">OPENCV</span><span class="tag t3">NUMPY</span><span class="tag t4">IMAGE LOCALISATION</span></div>
       <div class="btn-row">
         <a class="btn btn-red" href="Drift-Sense_v1.0_Analytical_Report.pdf" download>DOWNLOAD REPORT</a>
         <a class="btn btn-mustard" href="https://github.com/DoctorDisco23/drift-sense" target="_blank" rel="noopener noreferrer">SOURCE CODE</a>
-        <a class="btn btn-paper" href="https://doctordisco23.github.io/drift-sense/" target="_blank" rel="noopener noreferrer">LIVE DOCS</a>
+        <a class="btn btn-paper" href="https://github.com/DoctorDisco23/drift-sense/blob/main/README.md" target="_blank" rel="noopener noreferrer">PROJECT DOCS</a>
       </div>
     </div>
   </div></div>
@@ -476,7 +475,7 @@
     <article class="blog-post" data-log="log-cv" tabindex="0" role="button" aria-label="Read full log: Why I Built Drift-Sense Without Deep Learning">
       <span class="blog-date">AUG 17, 2026</span>
       <h3 class="blog-title">Why I Built Drift-Sense Without Deep Learning</h3>
-      <p>Everyone reaches for PyTorch these days, but in semiconductor manufacturing, deterministic latency matters more than a 0.1% accuracy bump. Here's why classical CV (NCC + RANSAC) still rules the wafer fab...</p>
+      <p>Why I used classical template localisation, and what synthetic experiments reveal about periodic ambiguity and acceptance coverage.</p>
       <span class="read-hint">READ FULL LOG ▸</span>
     </article>
 
@@ -569,7 +568,6 @@
     <div class="log-stat"><b>PAGES</b><span>25</span></div>
     <div class="log-stat"><b>TABLES</b><span>XV</span></div>
     <div class="log-stat"><b>FIGURES</b><span>8</span></div>
-    <div class="log-stat"><b>UNSOURCED CLAIMS</b><span>0</span></div>
   </div>
 
   <h4>WHY A REPORT, NOT A README</h4>
@@ -593,68 +591,20 @@
 
   <h4>DISCLOSING YOUR OWN BUGS</h4>
   <p>The generator updates <code>true_x</code> before computing <code>true_y</code>, so rotated-case ground
-  truth carries a small systematic offset — which explains why my three largest "easy" errors (0.212, 0.204,
-  0.193 px) are all rotated cases. Under a freeze you disclose, you do not patch. That paragraph costs me
+  truth carries a small systematic offset — which is a possible contributor to the largest errors on the unique-texture cases. Those cases all include rotation. Under a freeze you disclose, you do not patch. That paragraph costs me
   nothing and buys the rest of the report its credibility.</p>
 
-  <p class="log-foot">Takeaway: freeze the code, then freeze the claims — and let the refusals count as results.
+  <p class="log-foot">Takeaway: freeze the code, then freeze the claims — and report the rejected cases alongside the accepted cases.
   A metric you cannot trace is a rumour; a failure you can explain is evidence.</p>
 </template>
 
 <template id="log-cv">
-  <span class="log-date">AUG 17, 2026 · 6 MIN READ</span>
+  <span class="log-date">AUG 17, 2026</span>
   <h3 class="log-h">Why I Built Drift-Sense Without Deep Learning</h3>
-
-  <p>When I started Drift-Sense, the obvious move was to fine-tune a segmentation network and call it a day.
-  I didn't. Not because deep learning is bad, but because the problem I was solving had a very specific
-  shape: <b>re-locate a known microscopic wafer site inside a highly periodic layout, with sub-pixel
-  confidence, on a machine that can't stall.</b> That's a registration problem, not a recognition problem.</p>
-
-  <div class="log-stats">
-    <div class="log-stat"><b>MEDIAN ERROR</b><span>0.068 px</span></div>
-    <div class="log-stat"><b>HIT RATE ≤0.5px</b><span>77.5%</span></div>
-    <div class="log-stat"><b>TEST CASES</b><span>40 + 600</span></div>
-    <div class="log-stat"><b>TRAINING DATA</b><span>NONE</span></div>
-  </div>
-
-  <h4>THE PERIODICITY TRAP</h4>
-  <p>DRAM arrays and FinFET grids are, visually, the worst possible input for naive template matching.
-  A DRAM cell repeats every few dozen pixels. Normalized Cross-Correlation doesn't return one confident
-  peak — it returns a <em>lattice</em> of nearly identical peaks. Pick the wrong one and you're off by an
-  entire pitch, which in fab terms means you've inspected the wrong structure and confidently reported
-  a clean result. That's the failure mode that actually matters: not blur, not noise, but
-  <b>plausible-looking catastrophic misalignment</b>.</p>
-
-  <blockquote>A 0.1% accuracy bump is worthless if the 0.1% failure is a whole-pitch jump nobody catches.</blockquote>
-
-  <h4>WHAT THE PIPELINE ACTUALLY DOES</h4>
-  <ol>
-    <li><b>Adaptive preprocessing</b> — contrast normalization so the correlation surface isn't dominated by illumination gradients.</li>
-    <li><b>Multi-scale NCC</b> — coarse-to-fine search to get into the right neighbourhood without brute-forcing full resolution.</li>
-    <li><b>Periodicity-aware re-verification</b> — estimate the local repeat pitch, then explicitly test whether the top candidate is offset by an integer multiple of it. This is the step that kills lattice ambiguity.</li>
-    <li><b>ORB + RANSAC fallback</b> — when correlation confidence collapses (low texture, damage, rotation), fall back to geometric feature consensus instead of trusting a weak peak.</li>
-    <li><b>2D quadratic-surface sub-pixel refinement</b> — fit a paraboloid to the correlation neighbourhood and solve for its analytic maximum. This is where 0.4 px becomes 0.07 px.</li>
-  </ol>
-
-  <h4>WHY DETERMINISM WON</h4>
-  <p>Three reasons, in order of how much they'd matter to a fab process engineer:</p>
-  <ul>
-    <li><b>Bounded latency.</b> No GPU, no model load, no warm-up. Worst-case runtime is a function of search window size, which I control. A tool that blocks on inference is a tool that blocks the line.</li>
-    <li><b>Reproducibility.</b> Everything is seeded (<code>seed(42)</code>). Same input, same output, bit-for-bit. When a process engineer asks "why did this run differ from Tuesday's?", "the model was updated" is not an acceptable answer.</li>
-    <li><b>Zero-shot deployment.</b> A new wafer layout doesn't need labelled data or a retraining cycle. It needs a template. That's a minutes-long change, not a weeks-long one.</li>
-  </ul>
-
-  <h4>WHAT I'M NOT CLAIMING</h4>
-  <p>The 40 test cases are <b>synthetic</b>. That's a controlled benchmark I built to stress periodicity,
-  noise and drift — it is not a claim about production wafer imagery with real optics, real contamination
-  and real stage backlash. Nine of my 40 clean cases still mis-lock by whole pitches — and every one of them
-  is caught by the confidence contract and refused, not emitted. Across 600 degraded evaluations the engine
-  rejects 150 and keeps its accepted tail under 3.72 px. The ambiguity handling is real, but its actual
-  product is the refusal, not a perfect hit rate. The honest next step is real tool imagery and a per-layout
-  failure taxonomy, not a bigger number on a slide.</p>
-
-  <p class="log-foot">Takeaway: match the method to the failure cost. If the expensive mistake is a confident
-  wrong answer, buy determinism before you buy accuracy.</p>
+  <p>Drift-Sense looks for a known reference pattern in a larger image. Repeating features can yield several nearly equal correlation peaks, which makes centre estimation and ambiguity assessment separate parts of the task.</p>
+  <p>The frozen prototype scores scale hypotheses with normalized cross-correlation, ranks competing peaks, checks the selected neighbourhood again and refines the position with per-axis parabolic interpolation. A low raw score or low composite confidence can trigger an ORB/RANSAC fallback.</p>
+  <p>The 40-case synthetic baseline used a ground-truth scale hint for each case. Median error was 0.068 px and 31 of 40 cases were within 0.5 px. In the nominal-scale sweep, the downstream threshold accepted 450 of 600 case-condition pairs. Those accepted cases averaged 0.278 px error at 75% coverage.</p>
+  <p>The matcher returns candidate coordinates alongside optional status and confidence. The sweep threshold was chosen with knowledge of the same sweep family. Real SEM imagery, physical pixel calibration and an independent threshold evaluation remain outside the frozen study.</p>
 </template>
 
 <template id="log-xai">
