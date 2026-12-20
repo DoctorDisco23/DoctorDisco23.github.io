@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Shubh Garg | EE & AI/ML Undergrad | Wafer CV · Digital Twins · Power Electronics</title>
-<meta name="description" content="Deterministic computer vision for wafer alignment achieving 0.068 px median error. Explainable digital twins for predictive maintenance with R-squared of 0.996. SPWM inverter harmonic analysis and LC filter sizing for GaN power stages.">
+<title>Shubh Garg | EE & AI/ML Undergrad | Wafer CV · Marine Propulsion R&amp;D · Power Electronics</title>
+<meta name="description" content="Deterministic computer vision for wafer alignment achieving 0.068 px median error. Research on physics-informed health estimation for marine propulsion. SPWM inverter harmonic analysis and LC filter sizing for GaN power stages.">
 <meta property="og:title" content="Shubh Garg | EE & AI/ML Undergrad">
-<meta property="og:description" content="Deterministic computer vision for wafer alignment achieving 0.068 px median error. Explainable digital twins for predictive maintenance with R-squared of 0.996. SPWM inverter harmonic analysis and LC filter sizing for GaN power stages.">
+<meta property="og:description" content="Deterministic computer vision for wafer alignment achieving 0.068 px median error. Research on physics-informed health estimation for marine propulsion. SPWM inverter harmonic analysis and LC filter sizing for GaN power stages.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -159,6 +159,28 @@
   .metric-box.m-red { border-left-color: var(--poppy); background: rgba(255,94,58,.12); }
   .metric-box.m-cyan { border-left-color: var(--teal); background: rgba(76,201,240,.12); }
 
+  .marine-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px; }
+  .marine-work-board {
+    display: grid; grid-template-rows: 9px 1fr 9px; flex: 0 1 252px; min-width: 0;
+    min-height: 74px; margin-left: auto; border: 3px solid #11100d;
+    background: #14120e; color: #ffd14b; box-shadow: 5px 5px 0 var(--ink-dark);
+    animation: marine-work-light 2.8s ease-in-out infinite;
+  }
+  .marine-work-board::before, .marine-work-board::after {
+    content: ""; background: repeating-linear-gradient(-45deg, #ffbf25 0 10px, #14120e 10px 20px);
+  }
+  .marine-work-label {
+    display: flex; align-items: center; justify-content: center; gap: 10px; padding: 4px 8px;
+    font: 10px/1.6 'Press Start 2P', monospace;
+  }
+  .marine-work-label svg { flex: 0 0 36px; width: 36px; height: 36px; }
+  @keyframes marine-work-light {
+    50% { box-shadow: 5px 5px 0 var(--ink-dark), 0 0 9px rgba(255, 191, 37, .35); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .marine-work-board { animation: none; }
+  }
+
   .blog-post { border-bottom: 2px dashed var(--ink-dark); padding-bottom: 20px; margin-bottom: 20px; cursor: pointer; transition: transform .12s ease; }
   .blog-post:hover { transform: translateX(4px); }
   .blog-post:hover .blog-title { color: var(--mustard); }
@@ -285,12 +307,12 @@
       <div class="type-line">&gt; <span id="typed"></span><span class="cursor"></span></div>
       <p class="value-prop">
         Deterministic computer vision for wafer alignment achieving <span class="highlight">0.068 px median error</span>.
-        Explainable digital twins for predictive maintenance with <span class="highlight">R-squared of 0.996</span>.
+        Research on <span class="highlight">physics-informed health estimation</span> for marine propulsion.
         SPWM inverter harmonic analysis and LC filter sizing for GaN power stages.
       </p>
       <p class="bio">Electrical Engineering undergrad at <b>VJTI, Mumbai</b>, working the gap between physical
       systems and software — teaching computers to re-locate microscopic wafer sites inside semiconductor
-      tools, and fusing hand-written maintenance logs with sensor telemetry so machines don't fail quietly.
+      tools, and studying how marine propulsion health estimators transfer across operating regimes.
       I care about deterministic code, explainable models, and interfaces engineers can actually trust.</p>
       <div class="btn-row">
         <a class="btn btn-red glow-fire" href="Shubh_Garg_Resume_2026.pdf" target="_blank" rel="noopener noreferrer">RESUME</a>
@@ -344,22 +366,33 @@
 
   <div style="height:32px"></div>
 
-  <!-- Naval Propulsion PdM -->
-  <div class="drop reveal"><div class="panel pixel proj glow-cyan">
-    <div class="strip strip-teal"><span>NAVAL PROPULSION XAI</span><span>PREDICTIVE MAINTENANCE</span></div>
+  <!-- Marine propulsion research -->
+  <div class="drop reveal"><div id="marine-propulsion" class="panel pixel proj glow-cyan">
+    <div class="strip strip-teal"><span>MARINE PROPULSION R&amp;D</span><span>PHYSICS-INFORMED HEALTH ESTIMATION</span></div>
     <div class="panel-in">
-      <p>A production-grade <b>multimodal pipeline</b> that fuses unstructured technician logs with structured
-      sensor telemetry to predict <b>Remaining Useful Life (RUL)</b> — and explains every single prediction.</p>
-      <p class="metric-box m-cyan"><strong>R² = 0.996 validation accuracy with full SHAP-based fault attribution.</strong></p>
+      <p>This project investigates physics-informed degradation estimation for marine gas turbine propulsion systems. The research architecture is undergoing major redevelopment. The public repository contains the original prototype.</p>
+      <p class="metric-box m-cyan"><strong>735 benchmark executions showed strong estimation at familiar operating points and poor transfer to unseen regimes.</strong></p>
       <ul>
-        <li>NLP semantic enricher with <b>spatial context awareness</b> ("port" vs "starboard") that maps log symptoms to the correct physical sensors.</li>
-        <li>Random Forest regressor for RUL — <b>R² = 0.996</b> on validation, beating naive linear heuristics.</li>
-        <li><b>SHAP-based explainability</b>: per-prediction diagnostic reports showing exactly which sensors drive health degradation.</li>
+        <li>Completed reproducible statistical and machine learning benchmarks across 21 deterministic folds.</li>
+        <li>Evaluated operating-regime generalisation with held-out operating points.</li>
+        <li>Ran preliminary MATLAB thermodynamic consistency checks under declared assumptions.</li>
+        <li>Plan to test whether physically constrained estimators improve transfer.</li>
       </ul>
-      <div class="tags"><span class="tag">PYTHON</span><span class="tag t2">SCIKIT-LEARN</span><span class="tag t4">SHAP-XAI</span><span class="tag t3">NLP FUSION</span></div>
-      <div class="btn-row">
-        <a class="btn btn-mustard" href="https://github.com/DoctorDisco23/Predictive_Maintenance_Model" target="_blank" rel="noopener noreferrer">SOURCE CODE</a>
-        <a class="btn btn-paper" href="https://doctordisco23.github.io/Predictive_Maintenance_Model/" target="_blank" rel="noopener noreferrer">LIVE DOCS</a>
+      <div class="tags"><span class="tag">PYTHON</span><span class="tag t2">SCIKIT-LEARN</span><span class="tag t4">MATLAB</span><span class="tag t3">THERMODYNAMIC MODELLING</span></div>
+      <div class="marine-footer">
+        <div class="btn-row">
+          <a class="btn btn-mustard" href="https://github.com/DoctorDisco23/Predictive_Maintenance_Model" target="_blank" rel="noopener noreferrer">SOURCE CODE</a>
+          <a class="btn btn-paper" href="https://github.com/DoctorDisco23/Predictive_Maintenance_Model/blob/main/README.md" target="_blank" rel="noopener noreferrer">PROJECT DOCS</a>
+        </div>
+        <div class="marine-work-board">
+          <div class="marine-work-label">
+            <svg viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+              <path fill="#ffd14b" d="M20 1 39 20 20 39 1 20Z"/>
+              <path fill="none" stroke="#14120e" stroke-width="3" stroke-linecap="square" d="m13 28 13-13m-1 1 1-5m-1 5 5-1M13 13l14 14m-16-12 5-5"/>
+            </svg>
+            <span>WORK IN PROGRESS</span>
+          </div>
+        </div>
       </div>
     </div>
   </div></div>
@@ -414,7 +447,7 @@
     <div class="skill-box sb-teal"><h3>COMPUTER VISION &amp; ML</h3>
       <div class="tags">
         <span class="tag t2" title="Drift-Sense NCC + ORB/RANSAC and sub-pixel refinement">PYTHON &amp; OPENCV</span>
-        <span class="tag t2" title="PdM Random Forest regression and SHAP explainability">SCIKIT-LEARN &amp; SHAP</span>
+        <span class="tag t2" title="Marine propulsion statistical benchmarking">SCIKIT-LEARN</span>
         <span class="tag t2" title="Data processing for sensor telemetry and logs">NUMPY &amp; PANDAS</span>
         <span class="tag t2" title="Data visualization and plotting">MATPLOTLIB</span>
         <span class="tag t2" title="Scientific image processing and registration baselines">SCIKIT-IMAGE</span>
@@ -423,7 +456,7 @@
     <div class="skill-box sb-mus"><h3>SYSTEMS &amp; WEB</h3>
       <div class="tags">
         <span class="tag" title="Embedded firmware and performance-critical CV">C++</span>
-        <span class="tag" title="PdM dashboard and TorqueTrader frontend">REACT.JS</span>
+        <span class="tag" title="TorqueTrader frontend">REACT.JS</span>
         <span class="tag" title="Version control for reproducible research">GIT/GITHUB</span>
         <span class="tag" title="Technical report authoring and portfolio documentation">LATEX</span>
       </div>
@@ -447,10 +480,10 @@
       <span class="read-hint">READ FULL LOG ▸</span>
     </article>
 
-    <article class="blog-post" data-log="log-xai" tabindex="0" role="button" aria-label="Read full log: Black-Box Models Don't Survive Safety-Critical Reviews">
-      <span class="blog-date">JUL 28, 2026</span>
-      <h3 class="blog-title">Black-Box Models Don't Survive Safety-Critical Reviews</h3>
-      <p>An R² of 0.996 means nothing if the chief engineer can't ask "why?" — how SHAP turned my naval RUL model from a number-generator into an auditable diagnostic system...</p>
+    <article class="blog-post" data-log="log-xai" tabindex="0" role="button" aria-label="Read full log: Testing transfer across marine propulsion operating regimes">
+      <span class="blog-date">DEC 2026</span>
+      <h3 class="blog-title">Testing Transfer Across Marine Propulsion Operating Regimes</h3>
+      <p>Estimators that performed well at familiar operating points struggled at held-out operating points in the simulator benchmark.</p>
       <span class="read-hint">READ FULL LOG ▸</span>
     </article>
 
@@ -625,58 +658,12 @@
 </template>
 
 <template id="log-xai">
-  <span class="log-date">JUL 28, 2026 · 7 MIN READ</span>
-  <h3 class="log-h">Black-Box Models Don't Survive Safety-Critical Reviews</h3>
-
-  <p>I got R² = 0.996 on Remaining Useful Life prediction for a naval propulsion dataset and felt great
-  about it for roughly a day. Then I imagined presenting it to a chief engineer and being asked one
-  question: <em>"Why does it think engine three has 40 hours left?"</em> I had no answer. The model was a
-  number generator wearing a lab coat.</p>
-
-  <div class="log-stats">
-    <div class="log-stat"><b>VALIDATION R²</b><span>0.996</span></div>
-    <div class="log-stat"><b>MODEL</b><span>RF REG.</span></div>
-    <div class="log-stat"><b>ATTRIBUTION</b><span>SHAP</span></div>
-    <div class="log-stat"><b>INPUTS</b><span>LOGS + TELEMETRY</span></div>
-  </div>
-
-  <h4>THE FUSION PROBLEM NOBODY PUTS IN THE README</h4>
-  <p>Telemetry is clean and numbered. Technician logs are neither. A log entry reads
-  <em>"port side exhaust temp creeping again, starboard fine"</em> — and a naive keyword matcher will happily
-  attach "exhaust temp" to whichever sensor column it finds first. Now you've trained a model that
-  correlates the <b>starboard</b> sensor with a <b>port</b> side fault, and it will be confidently wrong in a
-  way no aggregate metric will ever reveal.</p>
-  <p>So the NLP layer isn't sentiment or embeddings-for-vibes. It's a <b>spatial context resolver</b>:
-  extract the symptom, extract the side/zone qualifier, and map the pair onto the correct physical sensor
-  channel before anything reaches the regressor. Getting that mapping right did more for real-world
-  trustworthiness than any hyperparameter sweep.</p>
-
-  <h4>SHAP AS AN ENGINEERING ARTEFACT, NOT A PLOT</h4>
-  <p>I stopped treating SHAP as a notebook visual and started treating it as a deliverable. Every prediction
-  emits a per-instance attribution report: which sensors pushed RUL down, which pushed it up, and by how
-  much. That turns the output from <em>"RUL = 41 h"</em> into <em>"RUL = 41 h, driven primarily by rising
-  port-side exhaust temperature and falling turbocharger efficiency, partially offset by stable lube oil
-  pressure."</em></p>
-
-  <blockquote>The second sentence is something a engineer can argue with. That's the entire point.</blockquote>
-
-  <p>An auditable prediction has three properties a black box doesn't:</p>
-  <ul>
-    <li><b>Falsifiability</b> — a domain expert can say "that sensor was drifting, ignore it" and be right.</li>
-    <li><b>Traceability</b> — attributions can be logged alongside the prediction and reviewed after an incident.</li>
-    <li><b>Failure discovery</b> — if the model is leaning on a sensor that shouldn't physically matter, SHAP shows you the leak instead of hiding it behind a good R².</li>
-  </ul>
-
-  <h4>ABOUT THAT 0.996</h4>
-  <p>I want to be careful here, because this is exactly the number that gets people into trouble.
-  A near-perfect R² on a structured degradation dataset is a <b>prompt to go looking for leakage</b>, not a
-  trophy. The questions I ask myself: are features temporally downstream of the label? Is the split
-  random when it should be time-based or unit-based? Does the same physical unit appear in train and
-  validation? The reported figure is what the repository reports on its validation split — the number I'd
-  defend in a review is the one that survives a grouped, time-aware split on data the model has never seen.</p>
-
-  <p class="log-foot">Takeaway: in safety-critical work, explainability isn't a nice-to-have layered on top
-  of accuracy. It's the mechanism by which anyone is allowed to trust the accuracy at all.</p>
+  <span class="log-date">DEC 2026</span>
+  <h3 class="log-h">Testing Transfer Across Marine Propulsion Operating Regimes</h3>
+  <p>Marine Propulsion — Physics-Informed Health Estimation compares methods for estimating compressor and turbine degradation coefficients from simulated steady-state data.</p>
+  <p>The study used 21 deterministic folds and completed 588 validation and 147 final-test executions. Polynomial ridge regression performed well on random-row and held-out coefficient-pair splits at familiar operating points. On the held-out operating-point tests, the training-mean baseline had the lowest pooled normalised error.</p>
+  <p>Preliminary MATLAB checks found thermodynamic inconsistencies under some assumptions about units and measurement states. The research is resolving those conventions and will test whether physical constraints improve transfer.</p>
+  <p><a href="https://github.com/DoctorDisco23/Predictive_Maintenance_Model/blob/main/README.md" target="_blank" rel="noopener noreferrer">Project documentation</a></p>
 </template>
 
 <template id="log-thd">
@@ -828,7 +815,7 @@
     const META={
       'log-report':{title:'DEVLOG #00 — DOCUMENTATION DISCIPLINE', cls:''},
       'log-cv'  :{title:'DEVLOG #01 — COMPUTER VISION', cls:''},
-      'log-xai' :{title:'DEVLOG #02 — EXPLAINABLE ML',  cls:'cyan'},
+      'log-xai' :{title:'DEVLOG #02 — MARINE PROPULSION',  cls:'cyan'},
       'log-thd' :{title:'DEVLOG #03 — POWER ELECTRONICS',cls:'mus'},
       'log-solar':{title:'SIDE QUEST — SOLAR PV FEASIBILITY', cls:'cyan'}
     };
