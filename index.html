@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Shubh Garg | EE & AI/ML Undergrad | Wafer CV · Marine Propulsion R&amp;D · Power Electronics</title>
+<title>Shubh Garg | EE & AI/ML Undergrad | Wafer CV · Marine Propulsion Computational Study · Power Electronics</title>
 <meta name="description" content="Classical image localisation for wafer inspection, evaluated on synthetic SEM-style images. Research on physics-informed health estimation for marine propulsion. SPWM inverter harmonic analysis and LC filter sizing for GaN power stages.">
 <meta property="og:title" content="Shubh Garg | EE & AI/ML Undergrad">
 <meta property="og:description" content="Classical image localisation for wafer inspection, evaluated on synthetic SEM-style images. Research on physics-informed health estimation for marine propulsion. SPWM inverter harmonic analysis and LC filter sizing for GaN power stages.">
@@ -358,7 +358,7 @@
       <div class="btn-row">
         <a class="btn btn-red" href="Drift-Sense_v1.0_Analytical_Report.pdf" download>DOWNLOAD REPORT</a>
         <a class="btn btn-mustard" href="https://github.com/DoctorDisco23/drift-sense" target="_blank" rel="noopener noreferrer">SOURCE CODE</a>
-        <a class="btn btn-paper" href="https://github.com/DoctorDisco23/drift-sense/blob/main/README.md" target="_blank" rel="noopener noreferrer">PROJECT DOCS</a>
+        <a class="btn btn-paper" href="https://github.com/DoctorDisco23/drift-sense/blob/main/README.md" target="_blank" rel="noopener noreferrer">FINAL RELEASE</a>
       </div>
     </div>
   </div></div>
@@ -367,21 +367,21 @@
 
   <!-- Marine propulsion research -->
   <div class="drop reveal"><div id="marine-propulsion" class="panel pixel proj glow-cyan">
-    <div class="strip strip-teal"><span>MARINE PROPULSION R&amp;D</span><span>PHYSICS-INFORMED HEALTH ESTIMATION</span></div>
+    <div class="strip strip-teal"><span>MARINE PROPULSION STUDY</span><span>PHYSICS-INFORMED HEALTH ESTIMATION</span></div>
     <div class="panel-in">
-      <p>This project investigates physics-informed degradation estimation for marine gas turbine propulsion systems. The research architecture is undergoing major redevelopment. The public repository contains the original prototype.</p>
+      <p>Physics-Informed Degradation and Sensor Fault Estimation for Marine Propulsion Systems: A Computational Engineering Study. Completed undergraduate research demonstrator combining a frozen UCI simulator benchmark and a separate synthetic MATLAB compressor estimation investigation.</p>
       <p class="metric-box m-cyan"><strong>735 benchmark executions showed strong estimation at familiar operating points and poor transfer to unseen regimes.</strong></p>
       <ul>
         <li>Completed reproducible statistical and machine learning benchmarks across 21 deterministic folds.</li>
         <li>Evaluated operating-regime generalisation with held-out operating points.</li>
-        <li>Ran preliminary MATLAB thermodynamic consistency checks under declared assumptions.</li>
-        <li>Plan to test whether physically constrained estimators improve transfer.</li>
+        <li>Estimated constant compressor efficiency and outlet sensor bias, reconstructed temperature, and demonstrated identifiability failure in five synthetic scenarios.</li>
+        <li>Synthetic physical-temperature RMSE: 0.094310 K; measurement reconstruction RMSE: 0.158131 K. No real machinery validation or remaining useful life claim.</li>
       </ul>
       <div class="tags"><span class="tag">PYTHON</span><span class="tag t2">SCIKIT-LEARN</span><span class="tag t4">MATLAB</span><span class="tag t3">THERMODYNAMIC MODELLING</span></div>
       <div class="marine-footer">
         <div class="btn-row">
           <a class="btn btn-mustard" href="https://github.com/DoctorDisco23/Predictive_Maintenance_Model" target="_blank" rel="noopener noreferrer">SOURCE CODE</a>
-          <a class="btn btn-paper" href="https://github.com/DoctorDisco23/Predictive_Maintenance_Model/blob/main/README.md" target="_blank" rel="noopener noreferrer">PROJECT DOCS</a>
+          <a class="btn btn-paper" href="https://github.com/DoctorDisco23/Predictive_Maintenance_Model/releases/tag/v1.0.0" target="_blank" rel="noopener noreferrer">FINAL RELEASE</a>
         </div>
         <div class="marine-work-board">
           <div class="marine-work-label">
@@ -389,7 +389,7 @@
               <path fill="#ffd14b" d="M20 1 39 20 20 39 1 20Z"/>
               <path fill="none" stroke="#14120e" stroke-width="3" stroke-linecap="square" d="m13 28 13-13m-1 1 1-5m-1 5 5-1M13 13l14 14m-16-12 5-5"/>
             </svg>
-            <span>WORK IN PROGRESS</span>
+            <span>COMPLETED COMPUTATIONAL STUDY</span>
           </div>
         </div>
       </div>
@@ -612,8 +612,8 @@
   <h3 class="log-h">Testing Transfer Across Marine Propulsion Operating Regimes</h3>
   <p>Marine Propulsion — Physics-Informed Health Estimation compares methods for estimating compressor and turbine degradation coefficients from simulated steady-state data.</p>
   <p>The study used 21 deterministic folds and completed 588 validation and 147 final-test executions. Polynomial ridge regression performed well on random-row and held-out coefficient-pair splits at familiar operating points. On the held-out operating-point tests, the training-mean baseline had the lowest pooled normalised error.</p>
-  <p>Preliminary MATLAB checks found thermodynamic inconsistencies under some assumptions about units and measurement states. The research is resolving those conventions and will test whether physical constraints improve transfer.</p>
-  <p><a href="https://github.com/DoctorDisco23/Predictive_Maintenance_Model/blob/main/README.md" target="_blank" rel="noopener noreferrer">Project documentation</a></p>
+  <p>Preliminary MATLAB checks found thermodynamic inconsistencies under some assumptions about units and measurement states. The completed study preserves those limitations and separately demonstrates conditional synthetic efficiency/bias recovery; it does not establish improved UCI transfer.</p>
+  <p><a href="https://github.com/DoctorDisco23/Predictive_Maintenance_Model/releases/tag/v1.0.0" target="_blank" rel="noopener noreferrer">Project documentation</a></p>
 </template>
 
 <template id="log-thd">
