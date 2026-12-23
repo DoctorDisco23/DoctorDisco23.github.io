@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Shubh Garg | EE & AI/ML Undergrad | Wafer CV · Marine Propulsion Computational Study · Power Electronics</title>
-<meta name="description" content="Classical image localisation for wafer inspection, evaluated on synthetic SEM-style images. Research on physics-informed health estimation for marine propulsion. SPWM inverter harmonic analysis and LC filter sizing for GaN power stages.">
+<title>Shubh Garg | EE & AI/ML Undergrad | Robotic Manipulation · Wafer CV · Power Electronics</title>
+<meta name="description" content="Physics-based shared-autonomy robotic manipulation in MuJoCo. Classical wafer image localisation with synthetic benchmarks. Marine propulsion computational research and power electronics.">
 <meta property="og:title" content="Shubh Garg | EE & AI/ML Undergrad">
-<meta property="og:description" content="Classical image localisation for wafer inspection, evaluated on synthetic SEM-style images. Research on physics-informed health estimation for marine propulsion. SPWM inverter harmonic analysis and LC filter sizing for GaN power stages.">
+<meta property="og:description" content="Physics-based shared-autonomy robotic manipulation in MuJoCo. Classical wafer image localisation with synthetic benchmarks. Marine propulsion computational research and power electronics.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -159,27 +159,9 @@
   .metric-box.m-red { border-left-color: var(--poppy); background: rgba(255,94,58,.12); }
   .metric-box.m-cyan { border-left-color: var(--teal); background: rgba(76,201,240,.12); }
 
-  .marine-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px; }
-  .marine-work-board {
-    display: grid; grid-template-rows: 9px 1fr 9px; flex: 0 1 252px; min-width: 0;
-    min-height: 74px; margin-left: auto; border: 3px solid #11100d;
-    background: #14120e; color: #ffd14b; box-shadow: 5px 5px 0 var(--ink-dark);
-    animation: marine-work-light 2.8s ease-in-out infinite;
-  }
-  .marine-work-board::before, .marine-work-board::after {
-    content: ""; background: repeating-linear-gradient(-45deg, #ffbf25 0 10px, #14120e 10px 20px);
-  }
-  .marine-work-label {
-    display: flex; align-items: center; justify-content: center; gap: 10px; padding: 4px 8px;
-    font: 10px/1.6 'Press Start 2P', monospace;
-  }
-  .marine-work-label svg { flex: 0 0 36px; width: 36px; height: 36px; }
-  @keyframes marine-work-light {
-    50% { box-shadow: 5px 5px 0 var(--ink-dark), 0 0 9px rgba(255, 191, 37, .35); }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .marine-work-board { animation: none; }
-  }
+  .grip-visual { margin: 20px 0; }
+  .grip-visual img { display: block; width: 100%; max-width: 640px; height: auto; margin: 0 auto; border: 3px solid var(--ink-dark); image-rendering: auto; }
+  .grip-visual figcaption { margin-top: 10px; font-size: 13px; }
 
   .blog-post { border-bottom: 2px dashed var(--ink-dark); padding-bottom: 20px; margin-bottom: 20px; cursor: pointer; transition: transform .12s ease; }
   .blog-post:hover { transform: translateX(4px); }
@@ -306,12 +288,13 @@
       <h2 class="subtitle">ELECTRICAL ENGINEERING &amp; AI/ML UNDERGRADUATE AT VJTI MUMBAI, CLASS OF 2028.</h2>
       <div class="type-line">&gt; <span id="typed"></span><span class="cursor"></span></div>
       <p class="value-prop">
+        <span class="highlight">Physics-based shared-autonomy manipulation</span> in MuJoCo, driven by calibrated webcam hand intent.
         Classical image localisation for wafer inspection, with <span class="highlight">synthetic benchmark results</span>.
         Research on <span class="highlight">physics-informed health estimation</span> for marine propulsion.
         SPWM inverter harmonic analysis and LC filter sizing for GaN power stages.
       </p>
       <p class="bio">Electrical Engineering undergrad at <b>VJTI, Mumbai</b>, working the gap between physical
-      systems and software — teaching computers to re-locate microscopic wafer sites inside semiconductor
+      systems and software — building contact-aware simulated grasp control, teaching computers to re-locate microscopic wafer sites inside semiconductor
       tools, and studying how marine propulsion health estimators transfer across operating regimes.
       I care about deterministic code, explainable models, and interfaces engineers can actually trust.</p>
       <div class="btn-row">
@@ -342,6 +325,32 @@
 
   <!-- ============ PROJECTS ============ -->
   <header class="issue" id="projects"><span class="issue-tag">ISSUE #02</span><h2>PROJECTS</h2></header>
+
+  <!-- GRIP -->
+  <div class="drop reveal"><div id="grip" class="panel pixel proj glow-cyan">
+    <div class="strip strip-teal"><span>★ FEATURED — GRIP</span><span>SHARED-AUTONOMY SIMULATION</span></div>
+    <div class="panel-in">
+      <p>Physics-based robotic manipulation that shares grasp control with the operator: calibrated webcam hand motion commands jaw closure, lift and axial wrist rotation, while a contact-aware outer loop regulates compression through existing position servos.</p>
+      <figure class="grip-visual">
+        <img src="grip-simulation.png" width="640" height="480" loading="lazy" alt="MuJoCo simulation of GRIP: blue wrist carriage, grey parallel jaws and orange object lifted above a table">
+        <figcaption>Existing MuJoCo model under scripted grasp, lift and roll commands. Simulation rendering; no physical robot.</figcaption>
+      </figure>
+      <p class="metric-box m-cyan"><strong>Retained development pair: mean pad load 6.816 → 2.837 N (58% lower); 0.209 mm slip recovered in 40 ms after a mild friction reduction.</strong> Same scripted motion, 6.5–14.5 s evaluation window; deterministic simulation, not a general success rate.</p>
+      <ul>
+        <li>MediaPipe hand geometry, five-pose calibration, quaternion roll mapping and filtered, rate-limited intent.</li>
+        <li>Independent 500 Hz nominal physics, simulated contact-force sensing, friction utilisation and a temporal grasp-state estimator.</li>
+        <li>Bounded 50 Hz adaptive force loop; stale tracking latches reference HOLD and requires explicit re-arming.</li>
+        <li>163 automated tests passed. Stronger friction disturbances still cause drops; idealized sensing, provisional tuning and live adaptive webcam acceptance remain limitations. No hardware validation.</li>
+      </ul>
+      <div class="tags"><span class="tag">PYTHON</span><span class="tag t2">MUJOCO</span><span class="tag t3">MEDIAPIPE / OPENCV</span><span class="tag t4">FEEDBACK CONTROL</span></div>
+      <div class="btn-row">
+        <a class="btn btn-teal" href="https://github.com/DoctorDisco23/GRIP" target="_blank" rel="noopener noreferrer">SOURCE CODE</a>
+        <a class="btn btn-paper" href="https://github.com/DoctorDisco23/GRIP/blob/main/docs/h53-adaptive-grasp.md" target="_blank" rel="noopener noreferrer">RESULTS &amp; LIMITATIONS</a>
+      </div>
+    </div>
+  </div></div>
+
+  <div style="height:32px"></div>
 
   <!-- Drift-Sense -->
   <div class="drop reveal"><div class="panel pixel proj glow-fire">
@@ -378,21 +387,10 @@
         <li>Synthetic physical-temperature RMSE: 0.094310 K; measurement reconstruction RMSE: 0.158131 K. No real machinery validation or remaining useful life claim.</li>
       </ul>
       <div class="tags"><span class="tag">PYTHON</span><span class="tag t2">SCIKIT-LEARN</span><span class="tag t4">MATLAB</span><span class="tag t3">THERMODYNAMIC MODELLING</span></div>
-      <div class="marine-footer">
         <div class="btn-row">
           <a class="btn btn-mustard" href="https://github.com/DoctorDisco23/Predictive_Maintenance_Model" target="_blank" rel="noopener noreferrer">SOURCE CODE</a>
           <a class="btn btn-paper" href="https://github.com/DoctorDisco23/Predictive_Maintenance_Model/releases/tag/v1.0.0" target="_blank" rel="noopener noreferrer">FINAL RELEASE</a>
         </div>
-        <div class="marine-work-board">
-          <div class="marine-work-label">
-            <svg viewBox="0 0 40 40" aria-hidden="true" focusable="false">
-              <path fill="#ffd14b" d="M20 1 39 20 20 39 1 20Z"/>
-              <path fill="none" stroke="#14120e" stroke-width="3" stroke-linecap="square" d="m13 28 13-13m-1 1 1-5m-1 5 5-1M13 13l14 14m-16-12 5-5"/>
-            </svg>
-            <span>COMPLETED COMPUTATIONAL STUDY</span>
-          </div>
-        </div>
-      </div>
     </div>
   </div></div>
 
@@ -450,6 +448,8 @@
         <span class="tag t2" title="Data processing for sensor telemetry and logs">NUMPY &amp; PANDAS</span>
         <span class="tag t2" title="Data visualization and plotting">MATPLOTLIB</span>
         <span class="tag t2" title="Scientific image processing and registration baselines">SCIKIT-IMAGE</span>
+        <span class="tag t2" title="GRIP calibrated webcam hand intent with MediaPipe Tasks">MEDIAPIPE</span>
+        <span class="tag t2" title="GRIP native rigid-contact simulation and bounded adaptive grasp control">MUJOCO &amp; FEEDBACK CONTROL</span>
       </div>
     </div>
     <div class="skill-box sb-mus"><h3>SYSTEMS &amp; WEB</h3>
